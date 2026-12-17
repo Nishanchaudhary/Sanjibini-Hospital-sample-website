@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Learn more about Dhangadhi Sanjeevani Hospital Pvt. Ltd. - our mission, vision, values, and commitment to quality healthcare in Dhangadhi, Nepal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== NEW: ABOUT HERO SECTION (LEFT TEXT + RIGHT IMAGE WITH OVERLAY CARD) ========== */
+        .about-hero {
+            position: relative;
+            padding: 80px 0 120px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .about-hero::before {
+            content: "";
+            position: absolute; top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            opacity: 0.07; border-radius: 50%;
+            filter: blur(8px); z-index: 0;
+        }
+        .about-hero .container { position: relative; z-index: 2; }
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* LEFT TEXT */
+        .about-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .about-hero-badge i { color: var(--primary-red); }
+        .about-hero h1 {
+            font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 20px;
+        }
+        .about-hero h1 span {
+            color: var(--primary-red); position: relative; display: inline-block;
+        }
+        .about-hero h1 span::after {
+            content: "";
+            position: absolute; bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: rgba(43,138,62,0.25);
+            border-radius: 4px; z-index: -1;
+        }
+        .about-hero p {
+            font-size: 0.98rem; color: var(--text-muted);
+            margin-bottom: 20px; max-width: 540px; line-height: 1.8;
+        }
+        .about-hero-features {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px 18px; margin-bottom: 28px;
+        }
+        .about-hero-features li {
+            display: flex; align-items: center; gap: 9px;
+            font-size: 0.86rem; color: var(--text-dark);
+        }
+        .about-hero-features li i {
+            color: var(--primary-green);
+            background: rgba(43,138,62,0.12);
+            width: 24px; height: 24px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.68rem; flex-shrink: 0;
+        }
+        .about-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+        }
+
+        /* RIGHT IMAGE + OVERLAY CARD */
+        .about-hero-visual {
+            position: relative;
+        }
+        .about-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .about-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block; border: none;
+        }
+        .about-hero-image:hover img { transform: scale(1.06); }
+
+        /* Overlay glass card content */
+        .about-overlay-card {
+            position: absolute;
+            bottom: 22px;
+            left: 22px;
+            right: 22px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 18px 20px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .overlay-stat strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.1;
+        }
+        .overlay-stat span {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .overlay-stat {
+            position: relative;
+        }
+        .overlay-stat + .overlay-stat::before {
+            content: "";
+            position: absolute;
+            left: -5px; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ========== MISSION & VISION ========== */
+        .mission-vision { background: var(--light-bg); }
+        .mv-wrap {
+            display: flex; flex-direction: column;
+            gap: 36px; max-width: 1150px; margin: 0 auto;
+        }
+        .mv-split {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: none;
+        }
+        .mv-split:hover { box-shadow: var(--shadow-strong); transform: translateY(-5px); }
+        .mv-split.mission .mv-text { order: 1; }
+        .mv-split.mission .mv-image { order: 2; }
+        .mv-split.vision .mv-image { order: 1; }
+        .mv-split.vision .mv-text { order: 2; }
+
+        .mv-text { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+        .mv-icon {
+            width: 64px; height: 64px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(27,90,158,0.14), rgba(43,138,62,0.14));
+            color: var(--primary-blue);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .mv-split.vision .mv-icon {
+            color: var(--primary-green);
+            background: linear-gradient(135deg, rgba(43,138,62,0.14), rgba(27,90,158,0.14));
+        }
+        .mv-text h3 { font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 12px; font-weight: 700; }
+        .mv-text p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 16px; }
+        .mv-text ul { margin-top: 4px; }
+        .mv-text ul li {
+            display: flex; gap: 10px; align-items: flex-start;
+            font-size: 0.86rem; color: var(--text-dark);
+            margin-bottom: 8px; line-height: 1.55;
+        }
+        .mv-text ul li i { color: var(--primary-green); margin-top: 4px; font-size: 0.8rem; flex-shrink: 0; }
+
+        .mv-image {
+            position: relative; min-height: 380px;
+            overflow: hidden; background: #eef6fc;
+        }
+        .mv-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; inset: 0;
+            transition: transform 0.6s ease;
+        }
+        .mv-split:hover .mv-image img { transform: scale(1.06); }
+        .mv-image::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(27,90,158,0.18), rgba(43,138,62,0.18));
+        }
+        @media (max-width: 900px) {
+            .mv-split { grid-template-columns: 1fr; }
+            .mv-split.mission .mv-text,
+            .mv-split.vision .mv-text { order: 1; }
+            .mv-split.mission .mv-image,
+            .mv-split.vision .mv-image { order: 2; }
+            .mv-text { padding: 30px 24px; }
+            .mv-image { min-height: 240px; }
+            .mv-wrap { gap: 26px; }
+        }
+
+        /* ========== JOURNEY TIMELINE ========== */
+        .journey { background: var(--light-bg); }
+        .timeline {
+            max-width: 900px; margin: 0 auto;
+            position: relative; padding-left: 30px;
+        }
+        .timeline::before {
+            content: "";
+            position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--primary-green));
+            border-radius: 3px;
+        }
+        .timeline-item {
+            position: relative;
+            padding: 24px 26px 24px 42px;
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+            transition: var(--transition);
+        }
+        .timeline-item:hover { transform: translateX(5px); box-shadow: var(--shadow-strong); }
+        .timeline-dot {
+            position: absolute; left: -40px; top: 26px;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: var(--primary-red);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px rgba(217,38,38,0.15);
+        }
+        .timeline-year {
+            display: inline-block;
+            background: rgba(27,90,158,0.1);
+            color: var(--primary-blue);
+            font-size: 0.75rem; font-weight: 700;
+            padding: 3px 12px; border-radius: 20px;
+            margin-bottom: 8px; letter-spacing: 0.5px;
+        }
+        .timeline-item h4 { font-size: 1.05rem; color: var(--dark-blue); margin-bottom: 6px; }
+        .timeline-item p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin: 0; }
+
+        /* ========== FOOTER BOTTOM (LEFT / RIGHT SPLIT) ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ABOUT HERO ========== */
+        @media (max-width: 1024px) {
+            .about-hero-grid { gap: 40px; }
+        }
+        @media (max-width: 900px) {
+            .about-hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .about-hero p { margin-left: auto; margin-right: auto; }
+            .about-hero-features { text-align: left; max-width: 480px; margin-left: auto; margin-right: auto; }
+            .about-hero-buttons { justify-content: center; }
+            .about-hero-visual { max-width: 480px; margin: 0 auto; width: 100%; }
+            .about-hero { padding: 60px 0 90px; }
+        }
+        @media (max-width: 480px) {
+            .about-hero h1 { font-size: 1.9rem; }
+            .about-hero-features { grid-template-columns: 1fr; }
+            .about-overlay-card { padding: 12px 12px; bottom: 12px; left: 12px; right: 12px; gap: 6px; }
+            .overlay-stat strong { font-size: 1rem; }
+            .overlay-stat span { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="service_details.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= NEW ABOUT HERO (LEFT TEXT + RIGHT IMAGE WITH OVERLAY CARD) ================= -->
+    <section class="about-hero" id="aboutHero">
+        <div class="container">
+            <div class="about-hero-grid">
+
+                <!-- LEFT: TEXT + FEATURES + CTA -->
+                <div class="about-hero-text">
+                    <div class="about-hero-badge">
+                        <i class="fas fa-star"></i> Trusted Healthcare in Kailali
+                    </div>
+                    <h1>Dedicated to <span>Healing</span> and Caring for Our Community</h1>
+                    <p>
+                        Dhangadhi Sanjeevani Hospital Pvt. Ltd. is a leading healthcare institution in Kailali district, Nepal. Established with a vision to provide accessible and affordable healthcare, we have been serving the community with dedication and compassion.
+                    </p>
+                    <ul class="about-hero-features">
+                        <li><i class="fas fa-check"></i> 10+ Years of Service</li>
+                        <li><i class="fas fa-check"></i> 45+ Expert Doctors</li>
+                        <li><i class="fas fa-check"></i> 100+ Hospital Beds</li>
+                        <li><i class="fas fa-check"></i> 24/7 Emergency &amp; Ambulance</li>
+                    </ul>
+                    <div class="about-hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="service_details.html" class="btn btn-outline"><i class="fas fa-stethoscope"></i> Explore Services</a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: BORDERLESS IMAGE WITH OVERLAY CARD -->
+                <div class="about-hero-visual">
+                    <div class="about-hero-image">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Dhangadhi Sanjeevani Hospital">
+                        <!-- Overlay Content Card -->
+                        <div class="about-overlay-card">
+                            <div class="overlay-stat">
+                                <strong>50K+</strong>
+                                <span>Happy Patients</span>
+                            </div>
+                            <div class="overlay-stat">
+                                <strong>45+</strong>
+                                <span>Expert Doctors</span>
+                            </div>
+                            <div class="overlay-stat">
+                                <strong>10+</strong>
+                                <span>Years of Service</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STATS COUNTER ================= -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><i class="fas fa-user-injured"></i><h3 data-count="50000">0</h3><p>Happy Patients</p></div>
+                <div class="stat-item"><i class="fas fa-user-md"></i><h3 data-count="45">0</h3><p>Expert Doctors</p></div>
+                <div class="stat-item"><i class="fas fa-bed"></i><h3 data-count="100">0</h3><p>Hospital Beds</p></div>
+                <div class="stat-item"><i class="fas fa-smile"></i><h3 data-count="98">0</h3><p>% Satisfaction</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MISSION & VISION ================= -->
+    <section class="mission-vision section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Our Purpose</span>
+                <h2>Mission &amp; <span>Vision</span></h2>
+                <p>Guided by compassion, driven by excellence — our commitment to your health.</p>
+            </div>
+
+            <div class="mv-wrap">
+                <div class="mv-split mission">
+                    <div class="mv-text">
+                        <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To deliver accessible, affordable, and high-quality healthcare services to every individual in Dhangadhi and the surrounding region — with compassion, integrity, and respect for human dignity.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Provide patient-centered care at all times</li>
+                            <li><i class="fas fa-check-circle"></i> Ensure timely emergency and diagnostic services</li>
+                            <li><i class="fas fa-check-circle"></i> Promote community health through education &amp; prevention</li>
+                            <li><i class="fas fa-check-circle"></i> Continuously improve medical standards and facilities</li>
+                        </ul>
+                    </div>
+                    <div class="mv-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Our Mission">
+                    </div>
+                </div>
+
+                <div class="mv-split vision">
+                    <div class="mv-image">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Our Vision">
+                    </div>
+                    <div class="mv-text">
+                        <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To become the most trusted and preferred healthcare institution in Kailali and beyond — recognized for clinical excellence, ethical practice, and genuine compassion for every patient we serve.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Be a leader in regional healthcare innovation</li>
+                            <li><i class="fas fa-check-circle"></i> Build a healthier, stronger community</li>
+                            <li><i class="fas fa-check-circle"></i> Foster trust through transparent, ethical care</li>
+                            <li><i class="fas fa-check-circle"></i> Grow with modern technology and skilled professionals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OUR JOURNEY / MILESTONES ================= -->
+    <section class="journey section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Our Journey</span>
+                <h2>Milestones <span>Over the Years</span></h2>
+                <p>A look at the key moments that shaped Dhangadhi Sanjeevani Hospital Pvt. Ltd.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-year">2014</span>
+                    <h4>Hospital Foundation</h4>
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. was established with a vision to bring reliable, affordable healthcare to Dhangadhi and the surrounding Kailali region.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-year">2016</span>
+                    <h4>Emergency &amp; Maternity Expansion</h4>
+                    <p>Expanded our emergency department to 24/7 service and introduced dedicated maternity and child care facilities with modern delivery rooms.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-year">2018</span>
+                    <h4>Laboratory &amp; Imaging Upgrade</h4>
+                    <p>Installed modern automated laboratory analyzers and digital X-ray &amp; ultrasound imaging equipment for faster, more accurate diagnosis.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-year">2021</span>
+                    <h4>Specialist OPD &amp; Dental Care</h4>
+                    <p>Introduced dedicated dental care, dermatology, and specialist outpatient clinics to serve more patients under one roof.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-year">2024</span>
+                    <h4>50,000+ Happy Patients</h4>
+                    <p>Reached a major milestone of serving over 50,000 patients with a 98% satisfaction rate — continuing our mission of compassionate care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OUR VALUES ================= -->
+    <section class="why-us section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Our Values</span>
+                <h2>What Makes Us <span>Different</span></h2>
+                <p>We combine medical excellence with compassion to deliver the best possible care.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hospital"></i></div><div><h4>Modern Facilities</h4><p>State-of-the-art medical infrastructure designed for patient comfort and safety.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div><div><h4>Compassionate Care</h4><p>We treat every patient with dignity, respect, and genuine empathy.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><div><h4>Hygiene & Safety</h4><p>Strict infection control protocols for a safe healing environment.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-money-bill-wave"></i></div><div><h4>Affordable Prices</h4><p>Quality healthcare accessible and affordable for everyone.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Emergency Help?</h2>
+                    <p>Our team is available 24/7 to provide immediate medical assistance.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="tel:+977091XXXXXX" class="btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    <a href="appointment.html" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FOOTER BOTTOM: LEFT / RIGHT SPLIT -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

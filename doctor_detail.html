@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ram Bahadur Thapa | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Profile of Dr. Ram Bahadur Thapa - Chief Medical Officer at Dhangadhi Sanjeevani Hospital Pvt. Ltd.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <!-- CKEditor 5 CDN -->
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/41.4.2/ckeditor5.css">
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/ckeditor5.umd.js"></script>
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== DOCTOR HERO ========== */
+        .doctor-hero {
+            position: relative;
+            padding: 80px 0 110px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .doctor-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .doctor-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 18px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .doctor-hero-badge i { color: var(--primary-red); }
+        .doctor-hero h1 {
+            font-size: clamp(2rem, 3.6vw, 3.1rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 10px;
+        }
+        .doctor-hero-specialty {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .doctor-hero p {
+            font-size: 0.96rem; color: var(--text-muted);
+            margin-bottom: 24px; max-width: 540px; line-height: 1.8;
+        }
+
+        .doctor-social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .doctor-social a {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--primary-blue);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 14px rgba(11,46,89,0.10);
+            transition: var(--transition);
+            border: 1px solid #eef2f7;
+        }
+        .doctor-social a:hover {
+            background: var(--primary-blue);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .doctor-social a.fb:hover { background: #1877f2; }
+        .doctor-social a.ig:hover { background: #e1306c; }
+        .doctor-social a.tw:hover { background: #1da1f2; }
+        .doctor-social a.li:hover { background: #0a66c2; }
+        .doctor-social a.wa:hover { background: #25d366; }
+        .doctor-social a.yt:hover { background: #ff0000; }
+
+        .doctor-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+        }
+
+        .doctor-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .doctor-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+        .doctor-hero-image:hover img { transform: scale(1.06); }
+
+        .doctor-overlay-card {
+            position: absolute;
+            bottom: 20px; left: 20px; right: 20px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 14px 18px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .doctor-overlay-card .label {
+            font-size: 0.68rem;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .doctor-overlay-card .value {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffd166;
+        }
+
+        /* ========== DOCTOR MAIN SECTION ========== */
+        .doctor-main-section { background: var(--white); padding: 70px 0; }
+        .doctor-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .doctor-sidebar {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: sticky;
+            top: 100px;
+        }
+        .doctor-sidebar h3 {
+            font-size: 1.05rem; color: var(--dark-blue);
+            margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 2px solid rgba(27,90,158,0.1);
+        }
+        .doctor-info-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .doctor-info-item {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 12px;
+            background: var(--white);
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+        }
+        .doctor-info-item i {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            background: rgba(27,90,158,0.10);
+            color: var(--primary-blue);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.88rem; flex-shrink: 0;
+        }
+        .doctor-info-item strong {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .doctor-info-item span {
+            font-size: 0.86rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+        .doctor-sidebar h4 {
+            font-size: 0.95rem;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            margin-top: 6px;
+        }
+        .other-doctors-list { display: flex; flex-direction: column; gap: 8px; }
+        .other-doctor-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 10px;
+            background: var(--white);
+            border-radius: 10px;
+            border: 1px solid #eef2f7;
+            transition: var(--transition);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .other-doctor-link img {
+            width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(27,90,158,0.15);
+            flex-shrink: 0;
+        }
+        .other-doctor-link:hover {
+            background: var(--primary-blue);
+            color: #fff;
+            transform: translateX(4px);
+        }
+        .other-doctor-link:hover img { border-color: #fff; }
+
+        .doctor-main-content {
+            display: flex; flex-direction: column; gap: 30px;
+        }
+        .content-block {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 34px;
+            box-shadow: var(--shadow);
+        }
+        .content-block h2 {
+            font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+            color: var(--dark-blue);
+            margin-bottom: 16px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .content-block h2 i {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+        }
+        .content-block p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 14px;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .expertise-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 13px 16px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: var(--text-dark);
+            border-left: 3px solid var(--primary-green);
+        }
+        .expertise-item i {
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.86rem;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .schedule-table th {
+            background: var(--light-bg);
+            color: var(--dark-blue);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .schedule-table td { color: var(--text-muted); }
+        .schedule-table td strong { color: var(--primary-blue); }
+        .schedule-table tr:last-child td { border-bottom: none; }
+
+        /* ========== REVIEWS SECTION ========== */
+        .reviews-section {
+            background: var(--light-bg);
+            padding: 70px 0;
+        }
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .review-form-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .review-form-card h3 {
+            font-size: 1.25rem;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .review-form-card h3 i { color: var(--primary-red); }
+        .review-form-card p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .review-field { margin-bottom: 16px; }
+        .review-field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .review-field input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #dce3ea;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            background: #fafbfc;
+            transition: var(--transition);
+        }
+        .review-field input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(27,90,158,0.1);
+        }
+
+        .star-picker {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .star-picker i {
+            font-size: 1.4rem;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .star-picker i.active { color: #ffc107; }
+        .star-picker i:hover { transform: scale(1.15); }
+
+        .editor-wrapper {
+            border-radius: 10px;
+            border: 1.5px solid #dce3ea;
+            background: #fff;
+            overflow: visible;
+        }
+        .editor-wrapper:focus-within {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(27,90,158,0.1);
+        }
+
+        #reviewTextarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            resize: vertical;
+            background: #fff;
+            display: block;
+            box-sizing: border-box;
+        }
+        #reviewTextarea:focus { outline: none; }
+
+        .ck-editor { width: 100% !important; }
+        .ck-editor__main > .ck-editor__editable {
+            min-height: 160px !important;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 0.9rem !important;
+            border: none !important;
+            border-radius: 0 0 10px 10px !important;
+            padding: 12px 16px !important;
+            box-shadow: none !important;
+            background: #fff !important;
+        }
+        .ck-editor__main > .ck-editor__editable:focus {
+            box-shadow: none !important;
+            border: none !important;
+        }
+        .ck-toolbar {
+            border: none !important;
+            border-bottom: 1px solid #eef2f7 !important;
+            background: #fafbfc !important;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 6px 10px !important;
+        }
+        .ck.ck-editor__editable_inline { padding: 12px 16px !important; }
+        .ck-content p { margin-bottom: 6px; }
+
+        .btn-submit-review {
+            margin-top: 18px;
+            background: linear-gradient(135deg, var(--primary-green), #1e6b2e);
+            color: var(--white);
+            padding: 13px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            box-shadow: 0 8px 18px rgba(43,138,62,0.28);
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .btn-submit-review:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(43,138,62,0.4);
+        }
+
+        /* Reviews list */
+        .reviews-list-wrapper {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .reviews-list-wrapper h3 {
+            font-size: 1.25rem;
+            color: var(--dark-blue);
+            margin-bottom: 18px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .reviews-count {
+            font-size: 0.78rem;
+            background: rgba(27,90,158,0.1);
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .review-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .review-item:last-child { border-bottom: none; }
+        .review-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 10px;
+        }
+        .review-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .review-meta { flex: 1; min-width: 0; }
+        .review-meta strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--dark-blue);
+        }
+        .review-meta small {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+        .review-stars {
+            color: #ffc107;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+        .review-body {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.75;
+            padding-left: 56px;
+        }
+        .review-body p { margin-bottom: 8px; }
+        .review-body ul, .review-body ol {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        .review-body a { color: var(--primary-blue); text-decoration: underline; }
+
+        /* ========== REVIEW PAGINATION (NEW) ========== */
+        .reviews-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #eef2f7;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--dark-blue);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .page-btn.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #fff;
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .reviews-pagination.hidden { display: none; }
+
+        /* ========== CTA + FOOTER SPLIT ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .doctor-layout { grid-template-columns: 1fr; }
+            .doctor-sidebar { position: static; }
+            .reviews-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .doctor-hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .doctor-hero p { margin-left: auto; margin-right: auto; }
+            .doctor-social, .doctor-hero-buttons { justify-content: center; }
+            .doctor-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+            .doctor-hero { padding: 60px 0 90px; }
+        }
+        @media (max-width: 768px) {
+            .expertise-grid { grid-template-columns: 1fr; }
+            .content-block, .review-form-card, .reviews-list-wrapper { padding: 24px 20px; }
+            .review-body { padding-left: 0; }
+        }
+        @media (max-width: 480px) {
+            .doctor-hero h1 { font-size: 1.8rem; }
+            .schedule-table th, .schedule-table td { padding: 10px 10px; font-size: 0.78rem; }
+            .content-block h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html" class="active">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= DOCTOR HERO ================= -->
+    <section class="doctor-hero">
+        <div class="container">
+            <div class="doctor-hero-grid">
+
+                <div class="doctor-hero-text">
+                    <div class="doctor-hero-badge">
+                        <i class="fas fa-user-md"></i> Doctor Profile
+                    </div>
+                    <h1 id="heroName">Dr. Ram Bahadur Thapa</h1>
+                    <span class="doctor-hero-specialty" id="heroSpecialty">Chief Medical Officer · Internal Medicine</span>
+                    <p id="heroDesc">
+                        Dr. Ram Bahadur Thapa is a highly experienced internal medicine specialist with over 15 years of clinical practice. He leads the medical team at Dhangadhi Sanjeevani Hospital and is dedicated to providing accurate diagnosis and compassionate care.
+                    </p>
+
+                    <div class="doctor-social" id="doctorSocial">
+                        <a href="#" aria-label="Facebook" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter/X" class="tw" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="WhatsApp" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="YouTube" class="yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <div class="doctor-hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="doctors.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> All Doctors</a>
+                    </div>
+                </div>
+
+                <div class="doctor-hero-visual">
+                    <div class="doctor-hero-image">
+                        <img id="heroImage" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Dr. Ram Bahadur Thapa">
+                        <div class="doctor-overlay-card">
+                            <div>
+                                <div class="label">Experience</div>
+                                <div class="value" id="overlayExp">15+ Years</div>
+                            </div>
+                            <div>
+                                <div class="label">Patients Treated</div>
+                                <div class="value" id="overlayPatients">10,000+</div>
+                            </div>
+                            <div>
+                                <div class="label">Rating</div>
+                                <div class="value" id="overlayRating">4.9 ★</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DOCTOR MAIN SECTION ================= -->
+    <section class="doctor-main-section">
+        <div class="container">
+            <div class="doctor-layout">
+
+                <!-- SIDEBAR -->
+                <aside class="doctor-sidebar">
+                    <h3><i class="fas fa-id-card me-2"></i> Doctor Info</h3>
+
+                    <div class="doctor-info-list">
+                        <div class="doctor-info-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <div>
+                                <strong>Qualification</strong>
+                                <span id="infoQualification">MBBS, MD (Internal Medicine)</span>
+                            </div>
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <div>
+                                <strong>Specialty</strong>
+                                <span id="infoSpecialty">Internal Medicine</span>
+                            </div>
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>Experience</strong>
+                                <span id="infoExperience">15+ Years</span>
+                            </div>
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-language"></i>
+                            <div>
+                                <strong>Languages</strong>
+                                <span>Nepali, English, Hindi</span>
+                            </div>
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <span id="infoEmail">dr.thapa@sanjeevani.com.np</span>
+                            </div>
+                        </div>
+                        <div class="doctor-info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Contact</strong>
+                                <span>+977-091-XXXXXX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4><i class="fas fa-users me-2"></i> Other Doctors</h4>
+                    <div class="other-doctors-list" id="otherDoctorsList">
+                        <a href="#sita-sharma" class="other-doctor-link" data-doctor="sita-sharma">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="">
+                            Dr. Sita Sharma
+                        </a>
+                        <a href="#krishna-joshi" class="other-doctor-link" data-doctor="krishna-joshi">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="">
+                            Dr. Krishna Joshi
+                        </a>
+                        <a href="#anjali-bista" class="other-doctor-link" data-doctor="anjali-bista">
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="">
+                            Dr. Anjali Bista
+                        </a>
+                        <a href="#prakash-bhatta" class="other-doctor-link" data-doctor="prakash-bhatta">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="">
+                            Dr. Prakash Bhatta
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="doctor-main-content">
+                    <div class="content-block">
+                        <h2><i class="fas fa-user-circle"></i> About Doctor</h2>
+                        <div id="aboutDoctorContent">
+                            <p>Dr. Ram Bahadur Thapa is a renowned Internal Medicine specialist with over 15 years of experience in diagnosing and treating complex medical conditions. He currently serves as the Chief Medical Officer at Dhangadhi Sanjeevani Hospital.</p>
+                            <p>After completing his MBBS and MD in Internal Medicine, Dr. Thapa has worked extensively in both hospital and community healthcare settings. He is particularly skilled in managing chronic diseases such as diabetes, hypertension, thyroid disorders, and respiratory conditions.</p>
+                            <p>Known for his patient-first approach, Dr. Thapa takes the time to listen carefully and explain treatment plans clearly. He has treated over 10,000 patients and maintains a 4.9-star patient satisfaction rating.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-block">
+                        <h2><i class="fas fa-star"></i> Areas of Expertise</h2>
+                        <div class="expertise-grid" id="expertiseGrid">
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Diabetes &amp; Thyroid Management</div>
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Hypertension &amp; Heart Care</div>
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Respiratory Disorders</div>
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Infectious Diseases</div>
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Preventive Health Checkups</div>
+                            <div class="expertise-item"><i class="fas fa-check-circle"></i> Chronic Disease Management</div>
+                        </div>
+                    </div>
+
+                    <div class="content-block">
+                        <h2><i class="fas fa-calendar-alt"></i> OPD Schedule</h2>
+                        <table class="schedule-table" id="scheduleTable">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Morning</th>
+                                    <th>Evening</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Sunday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Monday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Tuesday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Wednesday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Thursday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Friday</strong></td><td>8:00 AM – 12:00 PM</td><td>4:00 PM – 6:00 PM</td></tr>
+                                <tr><td><strong>Saturday</strong></td><td colspan="2"><em>Emergency Only</em></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REVIEWS & COMMENTS ================= -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Patient Feedback</span>
+                <h2>Reviews &amp; <span>Comments</span></h2>
+                <p>Share your experience with Dr. Ram Bahadur Thapa. Your feedback helps others.</p>
+            </div>
+
+            <div class="reviews-layout">
+
+                <!-- LEFT: REVIEW FORM -->
+                <div class="review-form-card">
+                    <h3><i class="fas fa-pen-nib"></i> Write a Review</h3>
+                    <p class="subtitle">Fill in your details and write your review below.</p>
+
+                    <form id="reviewForm">
+                        <div class="review-field">
+                            <label for="reviewName">Your Name *</label>
+                            <input type="text" id="reviewName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="review-field">
+                            <label for="reviewEmail">Your Gmail *</label>
+                            <input type="email" id="reviewEmail" placeholder="yourname@gmail.com" required>
+                        </div>
+
+                        <div class="review-field">
+                            <label>Your Rating *</label>
+                            <div class="star-picker" id="starPicker">
+                                <i class="fas fa-star" data-rating="1"></i>
+                                <i class="fas fa-star" data-rating="2"></i>
+                                <i class="fas fa-star" data-rating="3"></i>
+                                <i class="fas fa-star" data-rating="4"></i>
+                                <i class="fas fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+
+                        <div class="review-field">
+                            <label for="reviewTextarea">Your Review / Comment *</label>
+                            <div class="editor-wrapper">
+                                <div id="reviewEditor"></div>
+                                <textarea id="reviewTextarea" placeholder="Write your review or comment here..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit-review">
+                            <i class="fas fa-paper-plane"></i> Post Review
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT: REVIEWS LIST WITH PAGINATION -->
+                <div class="reviews-list-wrapper">
+                    <h3>
+                        <span><i class="fas fa-comments"></i> Patient Reviews</span>
+                        <span class="reviews-count" id="reviewsCount">0 Reviews</span>
+                    </h3>
+
+                    <div id="reviewsList">
+                        <!-- Reviews are rendered dynamically by JS with pagination -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="reviews-pagination" id="reviewsPagination"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need a Consultation?</h2>
+                    <p>Book an appointment with Dr. Ram Bahadur Thapa today.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="appointment.html" class="btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="tel:+977091XXXXXX" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        /* ============================================================
+           DOCTOR DATABASE
+           ============================================================ */
+        const doctorsData = {
+            'ram-thapa': {
+                name: 'Dr. Ram Bahadur Thapa',
+                specialty: 'Chief Medical Officer · Internal Medicine',
+                shortSpecialty: 'Internal Medicine',
+                qualification: 'MBBS, MD (Internal Medicine)',
+                experience: '15+ Years',
+                patients: '10,000+',
+                rating: '4.9 ★',
+                email: 'dr.thapa@sanjeevani.com.np',
+                image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                desc: 'Dr. Ram Bahadur Thapa is a highly experienced internal medicine specialist with over 15 years of clinical practice. He leads the medical team at Dhangadhi Sanjeevani Hospital and is dedicated to providing accurate diagnosis and compassionate care.',
+                about: [
+                    'Dr. Ram Bahadur Thapa is a renowned Internal Medicine specialist with over 15 years of experience in diagnosing and treating complex medical conditions. He currently serves as the Chief Medical Officer at Dhangadhi Sanjeevani Hospital.',
+                    'After completing his MBBS and MD in Internal Medicine, Dr. Thapa has worked extensively in both hospital and community healthcare settings. He is particularly skilled in managing chronic diseases such as diabetes, hypertension, thyroid disorders, and respiratory conditions.',
+                    'Known for his patient-first approach, Dr. Thapa takes the time to listen carefully and explain treatment plans clearly. He has treated over 10,000 patients and maintains a 4.9-star patient satisfaction rating.'
+                ],
+                expertise: [
+                    'Diabetes & Thyroid Management',
+                    'Hypertension & Heart Care',
+                    'Respiratory Disorders',
+                    'Infectious Diseases',
+                    'Preventive Health Checkups',
+                    'Chronic Disease Management'
+                ]
+            },
+            'sita-sharma': {
+                name: 'Dr. Sita Sharma',
+                specialty: 'Gynecologist · Obstetrics & Gynecology',
+                shortSpecialty: 'Gynecology',
+                qualification: 'MBBS, MS (Obstetrics & Gynecology)',
+                experience: '12+ Years',
+                patients: '8,500+',
+                rating: '4.8 ★',
+                email: 'dr.sharma@sanjeevani.com.np',
+                image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                desc: 'Dr. Sita Sharma is a dedicated Gynecologist with 12+ years of experience in safe motherhood, women’s health, and comprehensive obstetric care.',
+                about: [
+                    'Dr. Sita Sharma specializes in obstetrics and gynecology with 12+ years of experience. She has helped thousands of mothers through safe deliveries and personalized prenatal care.',
+                    'She is known for her gentle and supportive approach to patient care, particularly in high-risk pregnancies and women’s health management.',
+                    'Dr. Sharma has completed advanced training in laparoscopic gynecological procedures and maternal-fetal medicine.'
+                ],
+                expertise: [
+                    'Prenatal & Postnatal Care',
+                    'High-Risk Pregnancy Management',
+                    'Normal & C-Section Delivery',
+                    'Women’s Health & Hormonal Care',
+                    'Laparoscopic Gynecology',
+                    'Infertility Counseling'
+                ]
+            },
+            'krishna-joshi': {
+                name: 'Dr. Krishna Joshi',
+                specialty: 'Pediatrician · Child Care',
+                shortSpecialty: 'Pediatrics',
+                qualification: 'MBBS, MD (Pediatrics)',
+                experience: '10+ Years',
+                patients: '7,000+',
+                rating: '4.8 ★',
+                email: 'dr.joshi@sanjeevani.com.np',
+                image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                desc: 'Dr. Krishna Joshi is a compassionate Pediatrician with 10+ years of experience caring for infants, children, and adolescents.',
+                about: [
+                    'Dr. Krishna Joshi is a pediatric specialist with over a decade of experience in child healthcare, from newborn care to adolescent medicine.',
+                    'He is skilled in managing childhood infections, growth & development concerns, and immunization programs.',
+                    'Parents trust Dr. Joshi for his friendly nature, clear communication, and gentle approach with children.'
+                ],
+                expertise: [
+                    'Newborn & Infant Care',
+                    'Childhood Vaccination',
+                    'Growth & Development Monitoring',
+                    'Pediatric Respiratory & Allergy Care',
+                    'Childhood Infections',
+                    'Nutritional Counseling'
+                ]
+            },
+            'anjali-bista': {
+                name: 'Dr. Anjali Bista',
+                specialty: 'Dermatologist · Skin & Hair Care',
+                shortSpecialty: 'Dermatology',
+                qualification: 'MBBS, MD (Dermatology)',
+                experience: '8+ Years',
+                patients: '5,500+',
+                rating: '4.7 ★',
+                email: 'dr.bista@sanjeevani.com.np',
+                image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                desc: 'Dr. Anjali Bista is a skilled Dermatologist with 8+ years of experience treating skin, hair, and nail conditions.',
+                about: [
+                    'Dr. Anjali Bista specializes in clinical and cosmetic dermatology, treating a wide range of skin allergies, acne, pigmentation, and hair loss conditions.',
+                    'She uses modern dermatological treatments and laser procedures tailored to each patient’s needs.',
+                    'Dr. Bista is committed to helping patients achieve healthy skin and confidence through evidence-based care.'
+                ],
+                expertise: [
+                    'Acne & Scar Treatment',
+                    'Skin Allergy & Eczema Care',
+                    'Hair Loss & Scalp Treatments',
+                    'Pigmentation & Laser Therapy',
+                    'Nail & Fungal Infections',
+                    'Cosmetic Dermatology'
+                ]
+            },
+            'prakash-bhatta': {
+                name: 'Dr. Prakash Bhatta',
+                specialty: 'General Surgeon · Surgery',
+                shortSpecialty: 'General Surgery',
+                qualification: 'MBBS, MS (General Surgery)',
+                experience: '14+ Years',
+                patients: '9,000+',
+                rating: '4.9 ★',
+                email: 'dr.bhatta@sanjeevani.com.np',
+                image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                desc: 'Dr. Prakash Bhatta is an experienced General Surgeon with 14+ years of expertise in advanced surgical procedures.',
+                about: [
+                    'Dr. Prakash Bhatta has performed thousands of successful surgeries in general and laparoscopic surgery.',
+                    'He is experienced in abdominal, hernia, gallbladder, appendix, and soft-tissue surgeries with a focus on minimally invasive techniques.',
+                    'Dr. Bhatta is known for his precision, calm approach, and excellent post-operative care.'
+                ],
+                expertise: [
+                    'Laparoscopic Surgery',
+                    'Hernia & Abdominal Surgery',
+                    'Gallbladder & Appendix Surgery',
+                    'Trauma & Emergency Surgery',
+                    'Soft Tissue & Minor Procedures',
+                    'Post-Operative Care'
+                ]
+            }
+        };
+
+        /* ============================================================
+           RENDER DOCTOR PROFILE
+           ============================================================ */
+        function renderDoctor(key) {
+            const data = doctorsData[key] || doctorsData['ram-thapa'];
+
+            document.title = data.name + ' | Dhangadhi Sanjeevani Hospital Pvt. Ltd.';
+
+            document.getElementById('heroName').textContent = data.name;
+            document.getElementById('heroSpecialty').textContent = data.specialty;
+            document.getElementById('heroDesc').textContent = data.desc;
+            document.getElementById('heroImage').src = data.image;
+            document.getElementById('heroImage').alt = data.name;
+
+            document.getElementById('overlayExp').textContent = data.experience;
+            document.getElementById('overlayPatients').textContent = data.patients;
+            document.getElementById('overlayRating').textContent = data.rating;
+
+            document.getElementById('infoQualification').textContent = data.qualification;
+            document.getElementById('infoSpecialty').textContent = data.shortSpecialty;
+            document.getElementById('infoExperience').textContent = data.experience;
+            document.getElementById('infoEmail').textContent = data.email;
+
+            document.getElementById('aboutDoctorContent').innerHTML =
+                data.about.map(p => `<p>${p}</p>`).join('');
+
+            document.getElementById('expertiseGrid').innerHTML =
+                data.expertise.map(e => `
+                    <div class="expertise-item">
+                        <i class="fas fa-check-circle"></i> ${e}
+                    </div>
+                `).join('');
+
+            document.querySelectorAll('.other-doctor-link').forEach(link => {
+                link.classList.toggle('active', link.dataset.doctor === key);
+            });
+        }
+
+        function initDoctorFromHash() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            const key = doctorsData[hash] ? hash : 'ram-thapa';
+            renderDoctor(key);
+        }
+
+        document.querySelectorAll('.other-doctor-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const key = this.dataset.doctor;
+                if (doctorsData[key]) {
+                    window.location.hash = key;
+                    renderDoctor(key);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', initDoctorFromHash);
+        window.addEventListener('DOMContentLoaded', initDoctorFromHash);
+
+        /* ============================================================
+           STAR RATING PICKER
+           ============================================================ */
+        let selectedRating = 5;
+        const starPicker = document.getElementById('starPicker');
+        const stars = starPicker.querySelectorAll('i');
+
+        function updateStars(rating) {
+            stars.forEach(s => {
+                s.classList.toggle('active', parseInt(s.dataset.rating) <= rating);
+            });
+        }
+        updateStars(5);
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.dataset.rating);
+                updateStars(selectedRating);
+            });
+        });
+
+        /* ============================================================
+           REVIEW INPUT: CKEDITOR WITH FALLBACK TEXTAREA
+           ============================================================ */
+        const editorMount = document.getElementById('reviewEditor');
+        const fallbackTextarea = document.getElementById('reviewTextarea');
+        let reviewEditorInstance = null;
+
+        function mountCKEditor() {
+            if (typeof CKEDITOR === 'undefined') {
+                editorMount.style.display = 'none';
+                fallbackTextarea.style.display = 'block';
+                return;
+            }
+
+            const { ClassicEditor, Essentials, Bold, Italic, Underline, Link, List, Paragraph } = CKEDITOR;
+
+            ClassicEditor
+                .create(editorMount, {
+                    plugins: [Essentials, Bold, Italic, Underline, Link, List, Paragraph],
+                    toolbar: ['bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'link', '|', 'undo', 'redo'],
+                    placeholder: 'Write your review or comment here...'
+                })
+                .then(editor => {
+                    reviewEditorInstance = editor;
+                    fallbackTextarea.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('CKEditor init error:', error);
+                    editorMount.style.display = 'none';
+                    fallbackTextarea.style.display = 'block';
+                });
+        }
+
+        window.addEventListener('load', () => setTimeout(mountCKEditor, 200));
+
+        /* ============================================================
+           REVIEWS DATA + PAGINATION
+           ============================================================ */
+        const reviewsList = document.getElementById('reviewsList');
+        const reviewsCount = document.getElementById('reviewsCount');
+        const reviewsPagination = document.getElementById('reviewsPagination');
+
+        // Reviews data (NO EMAIL in the display fields)
+        let allReviews = [
+            {
+                name: 'Ramesh Adhikari',
+                rating: 5,
+                date: '2 days ago',
+                body: '<p>Dr. Ram Bahadur Thapa is an excellent physician. He explained my condition clearly and the treatment worked perfectly. Highly recommended!</p>'
+            },
+            {
+                name: 'Sunita Chaudhary',
+                rating: 5,
+                date: '1 week ago',
+                body: '<p>Very patient and caring doctor. He listens carefully and never rushes. I trust him completely for my family\'s health.</p>'
+            },
+            {
+                name: 'Bikash Thapa',
+                rating: 4,
+                date: '2 weeks ago',
+                body: '<p>Good experience overall. The doctor is knowledgeable and the hospital staff is also helpful.</p>'
+            },
+            {
+                name: 'Mohan Chaudhary',
+                rating: 5,
+                date: '3 weeks ago',
+                body: '<p>I have been visiting Dr. Thapa for the last two years. He always gives the right treatment and never prescribes unnecessary medicines.</p>'
+            },
+            {
+                name: 'Puja Bohara',
+                rating: 5,
+                date: '1 month ago',
+                body: '<p>Very kind and knowledgeable doctor. My diabetes is much better controlled after following his advice.</p>'
+            }
+        ];
+
+        const REVIEWS_PER_PAGE = 3;
+        let currentPage = 1;
+
+        function getInitials(name) {
+            return name.trim().split(' ').slice(0, 2).map(n => n[0].toUpperCase()).join('');
+        }
+
+        function getStarString(rating) {
+            let s = '';
+            for (let i = 1; i <= 5; i++) s += i <= rating ? '★' : '☆';
+            return s;
+        }
+
+        function renderReviews() {
+            const total = allReviews.length;
+            const totalPages = Math.max(1, Math.ceil(total / REVIEWS_PER_PAGE));
+
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * REVIEWS_PER_PAGE;
+            const pageItems = allReviews.slice(start, start + REVIEWS_PER_PAGE);
+
+            // Render review items (Name + Rating + Body only; no Gmail/email)
+            reviewsList.innerHTML = pageItems.map(r => `
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="review-avatar">${getInitials(r.name)}</div>
+                        <div class="review-meta">
+                            <strong>${r.name}</strong>
+                            <small>${r.date}</small>
+                            <div class="review-stars">${getStarString(r.rating)}</div>
+                        </div>
+                    </div>
+                    <div class="review-body">${r.body}</div>
+                </div>
+            `).join('');
+
+            // Count
+            reviewsCount.textContent = total + ' Reviews';
+
+            // Pagination
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            if (totalPages <= 1) {
+                reviewsPagination.innerHTML = '';
+                reviewsPagination.classList.add('hidden');
+                return;
+            }
+            reviewsPagination.classList.remove('hidden');
+
+            let html = '';
+            // Prev button
+            html += `<button class="page-btn" id="prevPageBtn" ${currentPage === 1 ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-left"></i>
+                     </button>`;
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+
+            // Next button
+            html += `<button class="page-btn" id="nextPageBtn" ${currentPage === totalPages ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-right"></i>
+                     </button>`;
+
+            reviewsPagination.innerHTML = html;
+
+            // Bind page buttons
+            reviewsPagination.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPage = parseInt(btn.dataset.page, 10);
+                    renderReviews();
+                    reviewsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            const prevBtn = document.getElementById('prevPageBtn');
+            const nextBtn = document.getElementById('nextPageBtn');
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderReviews();
+                        reviewsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderReviews();
+                        reviewsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+        }
+
+        // Initial render
+        renderReviews();
+
+        /* ============================================================
+           REVIEW FORM SUBMIT
+           ============================================================ */
+        document.getElementById('reviewForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reviewName').value.trim();
+            const email = document.getElementById('reviewEmail').value.trim();
+
+            let reviewHTML = '';
+            if (reviewEditorInstance) {
+                reviewHTML = reviewEditorInstance.getData().trim();
+            } else {
+                const plain = fallbackTextarea.value.trim();
+                reviewHTML = plain ? `<p>${plain.replace(/\n/g, '<br>')}</p>` : '';
+            }
+
+            if (!name || !email || !reviewHTML) {
+                alert('Please fill in your name, Gmail, and review before submitting.');
+                return;
+            }
+
+            // Add new review at top (no email stored for display)
+            allReviews.unshift({
+                name: name,
+                rating: selectedRating,
+                date: 'Just now',
+                body: reviewHTML
+            });
+
+            currentPage = 1;
+            renderReviews();
+
+            this.reset();
+            if (reviewEditorInstance) {
+                reviewEditorInstance.setData('');
+            } else {
+                fallbackTextarea.value = '';
+            }
+            selectedRating = 5;
+            updateStars(5);
+
+            alert('Thank you! Your review has been posted.');
+        });
+
+        /* ============================================================
+           BACK TO TOP & YEAR
+           ============================================================ */
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

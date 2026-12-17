@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhangadhi Sanjeevani Hospital Pvt. Ltd. | Your Health, Our Priority</title>
+    <meta name="description" content="Dhangadhi Sanjeevani Hospital Pvt. Ltd. - Providing quality, compassionate, and affordable healthcare in Dhangadhi, Nepal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .top-bar-info {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .top-bar-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i {
+            color: #ffd166;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* ========== EMERGENCY CIRCULAR BADGE ========== */
+        .emergency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600;
+            padding: 4px 14px 4px 6px;
+            border-radius: 50px;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .emergency-badge:hover {
+            background: linear-gradient(135deg, #b71c1c, #8a1010);
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.45);
+        }
+        .emergency-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            position: relative;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 64px;
+            padding-left: 64px;
+            white-space: nowrap;
+            will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        .marquee-track span {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.95);
+            letter-spacing: 0.4px;
+            padding: 0 4px;
+        }
+        .marquee-track span i {
+            color: #ffd166;
+            font-size: 0.76rem;
+        }
+        .marquee-track span .sep {
+            width: 5px;
+            height: 5px;
+            background: var(--primary-green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        @keyframes marqueeMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ========== SOCIAL ICONS ========== */
+        .top-bar-social {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .top-bar-social a {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+        .top-bar-social a:hover {
+            background: var(--primary-green);
+            color: #fff;
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary-green);
+        }
+
+        /* ========== MOBILE DROPDOWN (FIXED & CENTERED) ========== */
+        @media (max-width: 900px) {
+            .nav-links {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            .nav-links > li {
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .nav-links > li.has-dropdown {
+                width: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .dropdown-menu {
+                position: static !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                box-shadow: none !important;
+                border: none !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: none;
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                background: #f9fbfd !important;
+                border-radius: 0 !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+
+            /* Center each service card */
+            .dropdown-item {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+                gap: 12px !important;
+                padding: 14px 16px !important;
+                margin: 0 !important;
+                background: var(--white) !important;
+                border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important;
+                box-shadow: 0 4px 12px rgba(11,46,89,0.05) !important;
+                transition: var(--transition) !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .dropdown-item:hover,
+            .dropdown-item:active {
+                background: var(--light-bg) !important;
+                box-shadow: 0 8px 20px rgba(11,46,89,0.10) !important;
+                transform: translateY(-2px) !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important;
+                height: 42px !important;
+                min-width: 42px !important;
+                border-radius: 10px !important;
+                background: rgba(27,90,158,0.10) !important;
+                color: var(--primary-blue) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                font-size: 1rem !important;
+                flex-shrink: 0 !important;
+                margin: 0 !important;
+            }
+            .dropdown-item:nth-child(even) .dd-icon {
+                background: rgba(43,138,62,0.10) !important;
+                color: var(--primary-green) !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
+                text-align: left !important;
+                flex: 1 !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .dropdown-item strong {
+                display: block !important;
+                font-size: 0.88rem !important;
+                color: var(--dark-blue) !important;
+                font-weight: 600 !important;
+                line-height: 1.25 !important;
+                white-space: normal !important;
+                word-break: break-word !important;
+                text-align: left !important;
+            }
+            .dropdown-item span {
+                font-size: 0.73rem !important;
+                color: var(--text-muted) !important;
+                line-height: 1.3 !important;
+                margin-top: 2px !important;
+                white-space: normal !important;
+                word-break: break-word !important;
+                text-align: left !important;
+            }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 8px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; max-width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== MISSION & VISION ========== */
+        .mission-vision { background: var(--light-bg); }
+        .mv-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .mv-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: none;
+        }
+        .mv-split:hover { box-shadow: var(--shadow-strong); transform: translateY(-5px); }
+        .mv-split.mission .mv-text { order: 1; }
+        .mv-split.mission .mv-image { order: 2; }
+        .mv-split.vision .mv-image { order: 1; }
+        .mv-split.vision .mv-text { order: 2; }
+
+        .mv-text {
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .mv-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(27,90,158,0.14), rgba(43,138,62,0.14));
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 18px;
+        }
+        .mv-split.vision .mv-icon {
+            color: var(--primary-green);
+            background: linear-gradient(135deg, rgba(43,138,62,0.14), rgba(27,90,158,0.14));
+        }
+        .mv-text h3 { font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 12px; font-weight: 700; }
+        .mv-text p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 16px; }
+        .mv-text ul { margin-top: 4px; }
+        .mv-text ul li {
+            display: flex; gap: 10px; align-items: flex-start;
+            font-size: 0.86rem; color: var(--text-dark);
+            margin-bottom: 8px; line-height: 1.55;
+        }
+        .mv-text ul li i { color: var(--primary-green); margin-top: 4px; font-size: 0.8rem; flex-shrink: 0; }
+
+        .mv-image {
+            position: relative;
+            min-height: 380px;
+            overflow: hidden;
+            background: #eef6fc;
+        }
+        .mv-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            position: absolute; inset: 0;
+            transition: transform 0.6s ease;
+        }
+        .mv-split:hover .mv-image img { transform: scale(1.06); }
+        .mv-image::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(27,90,158,0.18), rgba(43,138,62,0.18));
+        }
+        @media (max-width: 900px) {
+            .mv-split { grid-template-columns: 1fr; }
+            .mv-split.mission .mv-text,
+            .mv-split.vision .mv-text { order: 1; }
+            .mv-split.mission .mv-image,
+            .mv-split.vision .mv-image { order: 2; }
+            .mv-text { padding: 30px 24px; }
+            .mv-image { min-height: 240px; }
+            .mv-wrap { gap: 26px; }
+        }
+
+        /* ========== FOOTER BOTTOM ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .footer-bottom-inner p { margin: 0; opacity: 0.85; }
+        .footer-developed {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-developed a {
+            color: #ffd166;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">
+                        Services <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-heartbeat"></i></div>
+                            <div><strong>Emergency Care</strong><span>24/7 critical support</span></div>
+                        </a>
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-baby"></i></div>
+                            <div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div>
+                        </a>
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-microscope"></i></div>
+                            <div><strong>Laboratory</strong><span>Fast & accurate tests</span></div>
+                        </a>
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-x-ray"></i></div>
+                            <div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div>
+                        </a>
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-tooth"></i></div>
+                            <div><strong>Dental Care</strong><span>Complete dental treatments</span></div>
+                        </a>
+                        <a href="service_details.html" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-pills"></i></div>
+                            <div><strong>Pharmacy</strong><span>Genuine medicines</span></div>
+                        </a>
+                    </div>
+                </li>
+
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <a href="appointment.html" class="btn-book">
+                        <span class="pulse-dot"></span>
+                        Book Appointment
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="hero-badge"><i class="fas fa-star"></i> Trusted Healthcare in Kailali</div>
+                    <h1>Your Health is Our <span>Top Priority</span></h1>
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. delivers compassionate, affordable, and modern healthcare for you and your family — backed by experienced specialists and 24/7 emergency support.</p>
+                    <div class="hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="services.html" class="btn btn-outline"><i class="fas fa-stethoscope"></i> Explore Services</a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>45+</strong><span>Expert Doctors</span></div></div>
+                        <div class="trust-item"><i class="fas fa-bed"></i><div><strong>100+</strong><span>Hospital Beds</span></div></div>
+                        <div class="trust-item"><i class="fas fa-face-smile"></i><div><strong>98%</strong><span>Patient Satisfaction</span></div></div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-slider" id="heroSlider">
+                        <div class="hero-slide active"><img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Hospital Building"></div>
+                        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Doctors Team"></div>
+                        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Medical Care"></div>
+                        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Emergency Service"></div>
+
+                        <div class="slider-caption" id="sliderCaption"><small>WELCOME</small><h3>Modern Healthcare Facility</h3></div>
+
+                        <div class="slider-dots" id="sliderDots">
+                            <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+                            <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+                            <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+                            <button class="slider-dot" data-index="3" aria-label="Slide 4"></button>
+                        </div>
+
+                        <button class="slider-arrow prev" id="prevSlide" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-arrow next" id="nextSlide" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+
+                    <div class="emergency-card">
+                        <div class="ambulance-icon"><i class="fas fa-ambulance"></i></div>
+                        <div><small>24/7 EMERGENCY</small><div class="number">091-XXXXXX</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK INFO -->
+    <section class="quick-info">
+        <div class="container">
+            <div class="quick-info-grid">
+                <div class="info-card"><div class="info-icon"><i class="fas fa-clock"></i></div><div><h4>Opening Hours</h4><p>Emergency: 24/7<br>OPD: Sun–Fri (8 AM – 6 PM)</p></div></div>
+                <div class="info-card"><div class="info-icon"><i class="fas fa-user-md"></i></div><div><h4>Expert Doctors</h4><p>Specialists in multiple departments available for consultation.</p></div></div>
+                <div class="info-card"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Our Location</h4><p>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Our Services</span><h2>Comprehensive <span>Healthcare</span> Services</h2><p>We offer a wide range of medical services with modern equipment and experienced professionals.</p></div>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon"><i class="fas fa-heartbeat"></i></div><h3>Emergency Care</h3><p>24/7 emergency services equipped with modern life-saving equipment and trained staff.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-baby"></i></div><h3>Maternity & Child Care</h3><p>Complete obstetric and pediatric care for safe motherhood and healthy children.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-microscope"></i></div><h3>Laboratory Services</h3><p>Accurate diagnostic testing with modern laboratory facilities and quick reports.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-x-ray"></i></div><h3>Radiology & Imaging</h3><p>Digital X-ray, ultrasound, and imaging services for precise diagnosis.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-tooth"></i></div><h3>Dental Care</h3><p>Comprehensive dental treatments from routine checkups to advanced procedures.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-pills"></i></div><h3>Pharmacy</h3><p>Well-stocked in-house pharmacy providing genuine medicines at affordable prices.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Hospital">
+                    <div class="about-badge"><i class="fas fa-award"></i><div><strong>10+</strong><span>Years of Service</span></div></div>
+                </div>
+                <div class="about-text">
+                    <span class="subtitle">About Us</span>
+                    <h2>Dedicated to <span>Healing</span> and Caring for Our Community</h2>
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. is a leading healthcare institution in Kailali district, Nepal. We provide quality healthcare at affordable prices.</p>
+                    <p>Our team of experienced doctors, nurses, and support staff work tirelessly to ensure every patient receives personalized care.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check"></i> Modern medical equipment and facilities</li>
+                        <li><i class="fas fa-check"></i> Experienced and qualified medical professionals</li>
+                        <li><i class="fas fa-check"></i> Affordable healthcare for all</li>
+                        <li><i class="fas fa-check"></i> 24/7 emergency and ambulance services</li>
+                    </ul>
+                    <a href="about.html" class="btn btn-primary"><i class="fas fa-info-circle"></i> Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MISSION & VISION ================= -->
+    <section class="mission-vision section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Our Purpose</span>
+                <h2>Mission &amp; <span>Vision</span></h2>
+                <p>Guided by compassion, driven by excellence — our commitment to your health.</p>
+            </div>
+
+            <div class="mv-wrap">
+                <div class="mv-split mission">
+                    <div class="mv-text">
+                        <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To deliver accessible, affordable, and high-quality healthcare services to every individual in Dhangadhi and the surrounding region — with compassion, integrity, and respect for human dignity.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Provide patient-centered care at all times</li>
+                            <li><i class="fas fa-check-circle"></i> Ensure timely emergency and diagnostic services</li>
+                            <li><i class="fas fa-check-circle"></i> Promote community health through education &amp; prevention</li>
+                            <li><i class="fas fa-check-circle"></i> Continuously improve medical standards and facilities</li>
+                        </ul>
+                    </div>
+                    <div class="mv-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Our Mission">
+                    </div>
+                </div>
+
+                <div class="mv-split vision">
+                    <div class="mv-image">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Our Vision">
+                    </div>
+                    <div class="mv-text">
+                        <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To become the most trusted and preferred healthcare institution in Kailali and beyond — recognized for clinical excellence, ethical practice, and genuine compassion for every patient we serve.</p>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Be a leader in regional healthcare innovation</li>
+                            <li><i class="fas fa-check-circle"></i> Build a healthier, stronger community</li>
+                            <li><i class="fas fa-check-circle"></i> Foster trust through transparent, ethical care</li>
+                            <li><i class="fas fa-check-circle"></i> Grow with modern technology and skilled professionals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><i class="fas fa-user-injured"></i><h3 data-count="50000">0</h3><p>Happy Patients</p></div>
+                <div class="stat-item"><i class="fas fa-user-md"></i><h3 data-count="45">0</h3><p>Expert Doctors</p></div>
+                <div class="stat-item"><i class="fas fa-bed"></i><h3 data-count="100">0</h3><p>Hospital Beds</p></div>
+                <div class="stat-item"><i class="fas fa-smile"></i><h3 data-count="98">0</h3><p>% Satisfaction</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="doctors section-padding" id="doctors">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Our Team</span><h2>Meet Our <span>Expert</span> Doctors</h2><p>Highly qualified and experienced specialists dedicated to your health.</p></div>
+            <div class="doctors-grid">
+                <div class="doctor-card"><div class="doctor-img"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Doctor"></div><div class="doctor-card-body"><h4>Dr. Ram Bahadur Thapa</h4><span class="specialty">Chief Medical Officer</span><p class="qualification">MBBS, MD (Internal Medicine)</p></div></div>
+                <div class="doctor-card"><div class="doctor-img"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Doctor"></div><div class="doctor-card-body"><h4>Dr. Sita Sharma</h4><span class="specialty">Gynecologist</span><p class="qualification">MBBS, MS (Obstetrics & Gynecology)</p></div></div>
+                <div class="doctor-card"><div class="doctor-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Doctor"></div><div class="doctor-card-body"><h4>Dr. Krishna Joshi</h4><span class="specialty">Pediatrician</span><p class="qualification">MBBS, MD (Pediatrics)</p></div></div>
+                <div class="doctor-card"><div class="doctor-img"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Doctor"></div><div class="doctor-card-body"><h4>Dr. Anjali Bista</h4><span class="specialty">Dermatologist</span><p class="qualification">MBBS, MD (Dermatology)</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALTH PACKAGES -->
+    <section class="packages section-padding" id="packages">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Health Checkup</span><h2>Affordable <span>Health Packages</span></h2><p>Preventive health checkups designed to keep you and your family healthy.</p></div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Basic Health Checkup</h3>
+                    <div class="package-price">NPR 1,500</div>
+                    <p class="package-desc">Essential health screening for individuals.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> CBC, Blood Sugar</li>
+                        <li><i class="fas fa-check-circle"></i> Urine Routine</li>
+                        <li><i class="fas fa-check-circle"></i> Blood Pressure Check</li>
+                        <li><i class="fas fa-check-circle"></i> Doctor Consultation</li>
+                    </ul>
+                    <a href="appointment.html" class="package-btn">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="package-card featured">
+                    <div class="package-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Full Body Checkup</h3>
+                    <div class="package-price">NPR 3,500</div>
+                    <p class="package-desc">Comprehensive screening for complete peace of mind.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> All Basic Tests Included</li>
+                        <li><i class="fas fa-check-circle"></i> Lipid Profile, LFT, RFT</li>
+                        <li><i class="fas fa-check-circle"></i> ECG & Chest X-Ray</li>
+                        <li><i class="fas fa-check-circle"></i> Specialist Consultation</li>
+                    </ul>
+                    <a href="appointment.html" class="package-btn">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="package-card">
+                    <div class="package-icon"><i class="fas fa-users"></i></div>
+                    <h3>Family Health Package</h3>
+                    <div class="package-price">NPR 6,000</div>
+                    <p class="package-desc">Health checkup for up to 4 family members.</p>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check-circle"></i> Basic Checkup for 4</li>
+                        <li><i class="fas fa-check-circle"></i> Free Home Sample Collection</li>
+                        <li><i class="fas fa-check-circle"></i> Priority Report Delivery</li>
+                        <li><i class="fas fa-check-circle"></i> Free Follow-up Consultation</li>
+                    </ul>
+                    <a href="appointment.html" class="package-btn">Book Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Testimonials</span><h2>What Our <span>Patients</span> Say</h2><p>Real stories from people who trust us with their health.</p></div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card"><i class="fas fa-quote-right quote-icon"></i><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"The doctors and nurses here are very caring and professional. The hospital is clean and well-maintained. I highly recommend Sanjeevani Hospital."</p><div class="testimonial-user"><img src="https://i.pravatar.cc/100?img=1" alt="Patient" class="testimonial-avatar"><div><h5>Ramesh Adhikari</h5><span>Dhangadhi</span></div></div></div>
+                <div class="testimonial-card"><i class="fas fa-quote-right quote-icon"></i><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"My delivery was handled very smoothly. The maternity staff were supportive throughout. Thank you Sanjeevani Hospital!"</p><div class="testimonial-user"><img src="https://i.pravatar.cc/100?img=5" alt="Patient" class="testimonial-avatar"><div><h5>Sunita Chaudhary</h5><span>Attariya</span></div></div></div>
+                <div class="testimonial-card"><i class="fas fa-quote-right quote-icon"></i><div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">"Affordable treatment with quality care. The emergency team responded quickly when my father needed urgent help."</p><div class="testimonial-user"><img src="https://i.pravatar.cc/100?img=8" alt="Patient" class="testimonial-avatar"><div><h5>Bikash Thapa</h5><span>Kailali</span></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEALTH TIPS -->
+    <section class="health-tips section-padding">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Stay Healthy</span><h2>Daily <span>Health Tips</span></h2><p>Simple tips from our doctors for a healthier, happier life.</p></div>
+            <div class="tips-grid">
+                <div class="tip-card"><i class="fas fa-tint"></i><h4>Stay Hydrated</h4><p>Drink at least 8 glasses of water daily to keep your body functioning optimally.</p></div>
+                <div class="tip-card"><i class="fas fa-running"></i><h4>Exercise Daily</h4><p>30 minutes of moderate exercise keeps your heart healthy and mind fresh.</p></div>
+                <div class="tip-card"><i class="fas fa-apple-alt"></i><h4>Eat Balanced Diet</h4><p>Include fruits, vegetables, and whole grains in your daily meals.</p></div>
+                <div class="tip-card"><i class="fas fa-bed"></i><h4>Get Enough Sleep</h4><p>7–8 hours of quality sleep is essential for physical and mental recovery.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us section-padding">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">Why Choose Us</span><h2>What Makes Us <span>Different</span></h2><p>We combine medical excellence with compassion to deliver the best possible care.</p></div>
+            <div class="why-grid">
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hospital"></i></div><div><h4>Modern Facilities</h4><p>State-of-the-art medical infrastructure designed for patient comfort and safety.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div><div><h4>Compassionate Care</h4><p>We treat every patient with dignity, respect, and genuine empathy.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><div><h4>Hygiene & Safety</h4><p>Strict infection control protocols for a safe healing environment.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-money-bill-wave"></i></div><div><h4>Affordable Prices</h4><p>Quality healthcare accessible and affordable for everyone.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEWS SECTION ================= -->
+    <section class="blog section-padding" id="news">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Health News</span>
+                <h2>Latest <span>Health News</span></h2>
+                <p>Stay informed with the latest news and health advice from our medical team.</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="News">
+                        <span class="blog-tag">Prevention</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 10, 2024</span>
+                            <span><i class="fas fa-user"></i> Dr. Sharma</span>
+                        </div>
+                        <h3>5 Signs You Should Not Ignore: When to See a Doctor</h3>
+                        <p>Early detection saves lives. Learn about the warning signs that require immediate medical attention.</p>
+                        <a href="news.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="News">
+                        <span class="blog-tag">Nutrition</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 05, 2024</span>
+                            <span><i class="fas fa-user"></i> Dr. Bista</span>
+                        </div>
+                        <h3>Winter Health: How to Protect Your Family This Season</h3>
+                        <p>Tips to boost immunity and prevent seasonal illnesses during winter months.</p>
+                        <a href="news.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="News">
+                        <span class="blog-tag">Heart Health</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> Nov 28, 2024</span>
+                            <span><i class="fas fa-user"></i> Dr. Thapa</span>
+                        </div>
+                        <h3>Keeping Your Heart Healthy: A Guide for All Ages</h3>
+                        <p>Learn how simple lifestyle changes can significantly reduce heart disease risk.</p>
+                        <a href="news.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section-padding" id="faq">
+        <div class="container">
+            <div class="section-header"><span class="subtitle">FAQ</span><h2>Frequently Asked <span>Questions</span></h2><p>Find answers to common questions about our services and appointments.</p></div>
+            <div class="faq-layout">
+                <div class="faq-list">
+                    <div class="faq-item open"><button class="faq-question">How can I book an appointment? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>You can book an appointment by calling us at +977-091-XXXXXX, via our website form, or by visiting our reception desk directly.</p></div></div>
+                    <div class="faq-item"><button class="faq-question">What are the OPD timings? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Our OPD operates from Sunday to Friday, 8:00 AM to 6:00 PM. Emergency services are available 24/7, including Saturdays and holidays.</p></div></div>
+                    <div class="faq-item"><button class="faq-question">Do you accept health insurance? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Yes, we accept insurance from major providers in Nepal. Please bring your insurance card and ID when you visit.</p></div></div>
+                    <div class="faq-item"><button class="faq-question">Is there an ambulance service available? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Yes, we provide 24/7 ambulance service for emergencies. Call our emergency number for immediate assistance.</p></div></div>
+                    <div class="faq-item"><button class="faq-question">What documents should I bring for admission? <i class="fas fa-chevron-down"></i></button><div class="faq-answer"><p>Please bring your citizenship/ID card, insurance card (if any), previous medical reports, and doctor's referral if available.</p></div></div>
+                </div>
+                <div class="faq-side-image">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Hospital Support Team">
+                    <div class="faq-side-content">
+                        <small>NEED HELP?</small>
+                        <h3>Still have questions? We're here for you.</h3>
+                        <p>Our friendly support team is available 24/7 to assist you with any queries.</p>
+                        <a href="tel:+977091XXXXXX" class="faq-side-btn"><i class="fas fa-phone-alt"></i> Call Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text"><h2>Need Emergency Help?</h2><p>Our team is available 24/7 to provide immediate medical assistance.</p></div>
+                <div class="cta-buttons">
+                    <a href="tel:+977091XXXXXX" class="btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    <a href="appointment.html" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html">Emergency Care</a></li>
+                        <li><a href="service_details.html">Maternity Care</a></li>
+                        <li><a href="service_details.html">Pediatrics</a></li>
+                        <li><a href="service_details.html">Laboratory</a></li>
+                        <li><a href="service_details.html">Radiology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

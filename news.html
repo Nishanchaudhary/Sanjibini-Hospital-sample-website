@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Articles | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Latest health news, hospital updates, events, and health awareness articles from Dhangadhi Sanjeevani Hospital Pvt. Ltd.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== NEWS HERO ========== */
+        .news-hero {
+            position: relative;
+            padding: 80px 0 120px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .news-hero::before {
+            content: "";
+            position: absolute; top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            opacity: 0.07; border-radius: 50%;
+            filter: blur(8px); z-index: 0;
+        }
+        .news-hero .container { position: relative; z-index: 2; }
+        .news-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .news-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .news-hero-badge i { color: var(--primary-red); }
+        .news-hero h1 {
+            font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 20px;
+        }
+        .news-hero h1 span {
+            color: var(--primary-red); position: relative; display: inline-block;
+        }
+        .news-hero h1 span::after {
+            content: "";
+            position: absolute; bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: rgba(43,138,62,0.25);
+            border-radius: 4px; z-index: -1;
+        }
+        .news-hero p {
+            font-size: 0.98rem; color: var(--text-muted);
+            margin-bottom: 28px; max-width: 540px; line-height: 1.8;
+        }
+        .news-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .news-hero-trust {
+            display: flex; flex-wrap: wrap; gap: 22px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(27, 90, 158, 0.2);
+        }
+
+        .news-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .news-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+        .news-hero-image:hover img { transform: scale(1.06); }
+
+        .news-overlay-card {
+            position: absolute;
+            bottom: 22px; left: 22px; right: 22px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 18px 20px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .news-overlay-card .stat strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.1;
+        }
+        .news-overlay-card .stat span {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .news-overlay-card .stat { position: relative; }
+        .news-overlay-card .stat + .stat::before {
+            content: "";
+            position: absolute;
+            left: -5px; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ========== NEWS LIST SECTION ========== */
+        .news-section { background: var(--light-bg); }
+
+        .news-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .filter-btn i { font-size: 0.8rem; color: var(--primary-blue); }
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(27,90,158,0.28);
+        }
+        .filter-btn.active i { color: #fff; }
+
+        .news-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 34px;
+            align-items: start;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+            border-color: rgba(27,90,158,0.15);
+        }
+        .news-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #eef6fc;
+        }
+        .news-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        .news-card:hover .news-img img { transform: scale(1.08); }
+        .news-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--primary-green);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .news-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .news-meta i { color: var(--primary-blue); margin-right: 4px; }
+        .news-body h3 {
+            font-size: 1.02rem;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .news-body p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 14px;
+            flex-grow: 1;
+        }
+        .news-read-more {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-red);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            text-decoration: none;
+        }
+        .news-read-more:hover { gap: 10px; }
+
+        /* ========== SIDEBAR ========== */
+        .news-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .sidebar-card h4 {
+            font-size: 1.02rem;
+            color: var(--dark-blue);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(27,90,158,0.1);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .sidebar-card h4 i { color: var(--primary-red); font-size: 0.9rem; }
+
+        .recent-item {
+            display: flex; gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eef2f7;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+        .recent-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .recent-item:hover { transform: translateX(4px); }
+        .recent-item img {
+            width: 68px; height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .recent-item-info h5 {
+            font-size: 0.82rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 3px;
+        }
+        .recent-item-info small {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .category-list { display: flex; flex-direction: column; gap: 8px; }
+        .category-link {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 9px 12px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            width: 100%;
+            text-align: left;
+        }
+        .category-link:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+        .category-link span.count {
+            background: rgba(255,255,255,0.3);
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .category-link:hover span.count { background: rgba(255,255,255,0.25); color: #fff; }
+
+        .sidebar-tip {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: #fff;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .sidebar-tip::after {
+            content: "";
+            position: absolute; bottom: -40px; right: -40px;
+            width: 140px; height: 140px;
+            background: rgba(43,138,62,0.35);
+            border-radius: 50%;
+        }
+        .sidebar-tip i { font-size: 1.8rem; color: #ffd166; margin-bottom: 12px; display: block; }
+        .sidebar-tip h4 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+        .sidebar-tip p { font-size: 0.84rem; opacity: 0.9; line-height: 1.65; margin-bottom: 14px; }
+        .sidebar-tip a {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative; z-index: 2;
+        }
+        .sidebar-tip a:hover { background: #fff; color: var(--primary-red); }
+
+        /* ========== PAGINATION ========== */
+        .news-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--dark-blue);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .page-btn.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #fff;
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .news-pagination.hidden { display: none; }
+
+        /* ========== CTA + FOOTER SPLIT ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1080px) {
+            .news-layout { grid-template-columns: 1fr; }
+            .news-sidebar { position: static; }
+        }
+        @media (max-width: 900px) {
+            .news-hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .news-hero p { margin-left: auto; margin-right: auto; }
+            .news-hero-buttons, .news-hero-trust { justify-content: center; }
+            .news-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+            .news-hero { padding: 60px 0 90px; }
+        }
+        @media (max-width: 768px) {
+            .news-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .news-hero h1 { font-size: 1.9rem; }
+            .news-overlay-card { padding: 12px; bottom: 12px; left: 12px; right: 12px; gap: 6px; }
+            .news-overlay-card .stat strong { font-size: 1rem; }
+            .news-overlay-card .stat span { font-size: 0.6rem; }
+            .filter-btn { padding: 8px 14px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html" class="active">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= NEWS HERO ================= -->
+    <section class="news-hero">
+        <div class="container">
+            <div class="news-hero-grid">
+                <div class="news-hero-text">
+                    <div class="news-hero-badge">
+                        <i class="fas fa-newspaper"></i> Latest News & Articles
+                    </div>
+                    <h1>Stay Informed with <span>Health News</span></h1>
+                    <p>
+                        Read the latest hospital news, health tips, awareness campaigns, and updates from
+                        our medical team at Dhangadhi Sanjeevani Hospital Pvt. Ltd.
+                    </p>
+                    <div class="news-hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="#news-list" class="btn btn-outline"><i class="fas fa-newspaper"></i> Browse Articles</a>
+                    </div>
+                    <div class="news-hero-trust">
+                        <div class="trust-item"><i class="fas fa-newspaper"></i><div><strong>50+</strong><span>Articles Published</span></div></div>
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>15+</strong><span>Expert Authors</span></div></div>
+                        <div class="trust-item"><i class="fas fa-calendar-alt"></i><div><strong>Weekly</strong><span>New Updates</span></div></div>
+                    </div>
+                </div>
+
+                <div class="news-hero-visual">
+                    <div class="news-hero-image">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Health News">
+                        <div class="news-overlay-card">
+                            <div class="stat"><strong>50+</strong><span>Articles</span></div>
+                            <div class="stat"><strong>15+</strong><span>Authors</span></div>
+                            <div class="stat"><strong>6</strong><span>Categories</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NEWS LIST SECTION ================= -->
+    <section class="news-section section-padding" id="news-list">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Health News</span>
+                <h2>Latest <span>Health Articles</span></h2>
+                <p>Stay informed with news, health tips, and updates from our medical team.</p>
+            </div>
+
+            <div class="news-filters" id="newsFilters">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All</button>
+                <button class="filter-btn" data-filter="tips"><i class="fas fa-heartbeat"></i> Health Tips</button>
+                <button class="filter-btn" data-filter="hospital"><i class="fas fa-hospital"></i> Hospital News</button>
+                <button class="filter-btn" data-filter="events"><i class="fas fa-calendar-check"></i> Events</button>
+                <button class="filter-btn" data-filter="awareness"><i class="fas fa-bullhorn"></i> Awareness</button>
+                <button class="filter-btn" data-filter="achievement"><i class="fas fa-trophy"></i> Achievements</button>
+            </div>
+
+            <div class="news-layout">
+                <div>
+                    <div class="news-grid" id="newsGrid"></div>
+                    <div class="news-pagination" id="newsPagination"></div>
+                </div>
+
+                <aside class="news-sidebar">
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-clock"></i> Recent News</h4>
+                        <div id="recentNewsList"></div>
+                    </div>
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-list"></i> Categories</h4>
+                        <div class="category-list" id="categoryList"></div>
+                    </div>
+                    <div class="sidebar-tip">
+                        <i class="fas fa-ambulance"></i>
+                        <h4>24/7 Emergency Care</h4>
+                        <p>Our emergency department is always ready to provide immediate medical assistance.</p>
+                        <a href="tel:+977091XXXXXX"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Medical Assistance?</h2>
+                    <p>Book an appointment with our specialists today.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="appointment.html" class="btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= NEWS SCRIPT ================= -->
+    <script>
+        /* ============================================================
+           NEWS DATABASE (shared ids for news_detail.html)
+           ============================================================ */
+        const newsData = [
+            {
+                id: 'doctor-signs',
+                category: 'tips',
+                categoryLabel: 'Health Tips',
+                title: '5 Signs You Should Not Ignore: When to See a Doctor',
+                excerpt: 'Early detection saves lives. Learn about the warning signs that require immediate medical attention.',
+                date: 'Dec 10, 2024',
+                author: 'Dr. Sharma',
+                image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'winter-health',
+                category: 'tips',
+                categoryLabel: 'Nutrition',
+                title: 'Winter Health: How to Protect Your Family This Season',
+                excerpt: 'Tips to boost immunity and prevent seasonal illnesses during winter months.',
+                date: 'Dec 05, 2024',
+                author: 'Dr. Bista',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'heart-health',
+                category: 'tips',
+                categoryLabel: 'Heart Health',
+                title: 'Keeping Your Heart Healthy: A Guide for All Ages',
+                excerpt: 'Learn how simple lifestyle changes can significantly reduce heart disease risk.',
+                date: 'Nov 28, 2024',
+                author: 'Dr. Thapa',
+                image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'new-lab-equipment',
+                category: 'hospital',
+                categoryLabel: 'Hospital News',
+                title: 'New Modern Laboratory Equipment Installed at Our Hospital',
+                excerpt: 'We have upgraded our laboratory with the latest automated analyzers for faster and more accurate test reports.',
+                date: 'Nov 20, 2024',
+                author: 'Hospital Admin',
+                image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'free-health-camp',
+                category: 'events',
+                categoryLabel: 'Events',
+                title: 'Free Health Camp for Kailali Residents This Month',
+                excerpt: 'Join us for a free health checkup camp offering blood pressure, sugar tests, and doctor consultation.',
+                date: 'Nov 15, 2024',
+                author: 'Hospital Admin',
+                image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'world-diabetes-day',
+                category: 'awareness',
+                categoryLabel: 'Awareness',
+                title: 'World Diabetes Day: Raising Awareness About Diabetes',
+                excerpt: 'Diabetes can be managed effectively with proper awareness, healthy lifestyle, and regular monitoring.',
+                date: 'Nov 14, 2024',
+                author: 'Dr. Sharma',
+                image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: '50k-patients',
+                category: 'achievement',
+                categoryLabel: 'Achievements',
+                title: '50,000+ Patients Milestone Achieved with 98% Satisfaction',
+                excerpt: 'We are proud to announce that we have successfully treated over 50,000 patients with a 98% satisfaction rate.',
+                date: 'Nov 01, 2024',
+                author: 'Hospital Admin',
+                image: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'specialist-opd',
+                category: 'hospital',
+                categoryLabel: 'Hospital News',
+                title: 'New Specialist OPD Services Now Available',
+                excerpt: 'We are expanding our outpatient services with new specialist doctors for dermatology, ENT, and orthopedics.',
+                date: 'Oct 25, 2024',
+                author: 'Hospital Admin',
+                image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'maternal-health',
+                category: 'awareness',
+                categoryLabel: 'Awareness',
+                title: 'Maternal Health: Importance of Regular Prenatal Checkups',
+                excerpt: 'Regular prenatal checkups are essential for a safe pregnancy and a healthy baby.',
+                date: 'Oct 15, 2024',
+                author: 'Dr. Sharma',
+                image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'better-sleep',
+                category: 'tips',
+                categoryLabel: 'Health Tips',
+                title: 'Tips for Better Sleep: How to Improve Your Sleep Quality',
+                excerpt: 'Good sleep is essential for physical and mental health. Learn simple habits that improve sleep quality.',
+                date: 'Oct 05, 2024',
+                author: 'Dr. Joshi',
+                image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        /* ============================================================
+           RENDER NEWS CARDS (link to news_detail.html#id)
+           ============================================================ */
+        const newsGrid = document.getElementById('newsGrid');
+        const newsPagination = document.getElementById('newsPagination');
+        const newsFilters = document.getElementById('newsFilters');
+
+        const ITEMS_PER_PAGE = 6;
+        let currentCategory = 'all';
+        let currentPage = 1;
+
+        function getFilteredNews() {
+            if (currentCategory === 'all') return newsData;
+            return newsData.filter(n => n.category === currentCategory);
+        }
+
+        function renderNews() {
+            const filtered = getFilteredNews();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+            newsGrid.innerHTML = pageItems.map(item => `
+                <a href="news_detail.html#${item.id}" class="news-card">
+                    <div class="news-img">
+                        <img src="${item.image}" alt="${item.title}">
+                        <span class="news-tag">${item.categoryLabel}</span>
+                    </div>
+                    <div class="news-body">
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar"></i> ${item.date}</span>
+                            <span><i class="fas fa-user"></i> ${item.author}</span>
+                        </div>
+                        <h3>${item.title}</h3>
+                        <p>${item.excerpt}</p>
+                        <span class="news-read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            `).join('');
+
+            renderNewsPagination(totalPages);
+        }
+
+        function renderNewsPagination(totalPages) {
+            if (totalPages <= 1) {
+                newsPagination.innerHTML = '';
+                newsPagination.classList.add('hidden');
+                return;
+            }
+            newsPagination.classList.remove('hidden');
+
+            let html = '';
+            html += `<button class="page-btn" id="newsPrevBtn" ${currentPage === 1 ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-left"></i>
+                     </button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            html += `<button class="page-btn" id="newsNextBtn" ${currentPage === totalPages ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-right"></i>
+                     </button>`;
+
+            newsPagination.innerHTML = html;
+
+            newsPagination.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentPage = parseInt(btn.dataset.page, 10);
+                    renderNews();
+                    document.getElementById('news-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+            const prev = document.getElementById('newsPrevBtn');
+            const next = document.getElementById('newsNextBtn');
+            if (prev) prev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderNews(); document.getElementById('news-list').scrollIntoView({ behavior: 'smooth' }); } });
+            if (next) next.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; renderNews(); document.getElementById('news-list').scrollIntoView({ behavior: 'smooth' }); } });
+        }
+
+        /* Filter buttons */
+        newsFilters.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                newsFilters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.filter;
+                currentPage = 1;
+                renderNews();
+            });
+        });
+
+        /* ============================================================
+           SIDEBAR
+           ============================================================ */
+        function renderSidebar() {
+            // Recent News (first 4) - link to news_detail.html#id
+            const recentList = document.getElementById('recentNewsList');
+            recentList.innerHTML = newsData.slice(0, 4).map(item => `
+                <a href="news_detail.html#${item.id}" class="recent-item">
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="recent-item-info">
+                        <h5>${item.title}</h5>
+                        <small><i class="fas fa-calendar"></i> ${item.date}</small>
+                    </div>
+                </a>
+            `).join('');
+
+            // Categories
+            const categories = [
+                { key: 'tips', label: 'Health Tips', icon: 'fa-heartbeat' },
+                { key: 'hospital', label: 'Hospital News', icon: 'fa-hospital' },
+                { key: 'events', label: 'Events', icon: 'fa-calendar-check' },
+                { key: 'awareness', label: 'Awareness', icon: 'fa-bullhorn' },
+                { key: 'achievement', label: 'Achievements', icon: 'fa-trophy' }
+            ];
+            const catList = document.getElementById('categoryList');
+            catList.innerHTML = categories.map(cat => {
+                const count = newsData.filter(n => n.category === cat.key).length;
+                return `
+                    <button class="category-link" data-cat="${cat.key}">
+                        <span><i class="fas ${cat.icon}"></i> ${cat.label}</span>
+                        <span class="count">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            catList.querySelectorAll('.category-link').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCategory = btn.dataset.cat;
+                    currentPage = 1;
+                    newsFilters.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.filter === currentCategory);
+                    });
+                    renderNews();
+                    document.getElementById('news-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+
+        /* ============================================================
+           INIT + BACK TO TOP + YEAR
+           ============================================================ */
+        renderNews();
+        renderSidebar();
+
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Photo gallery of Dhangadhi Sanjeevani Hospital Pvt. Ltd. - Hospital facilities, rooms, equipment, events, and doctors.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== GALLERY HERO ========== */
+        .gallery-hero {
+            position: relative;
+            padding: 80px 0 120px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .gallery-hero::before {
+            content: "";
+            position: absolute; top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            opacity: 0.07; border-radius: 50%;
+            filter: blur(8px); z-index: 0;
+        }
+        .gallery-hero .container { position: relative; z-index: 2; }
+        .gallery-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .gallery-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .gallery-hero-badge i { color: var(--primary-red); }
+        .gallery-hero h1 {
+            font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 20px;
+        }
+        .gallery-hero h1 span {
+            color: var(--primary-red); position: relative; display: inline-block;
+        }
+        .gallery-hero h1 span::after {
+            content: "";
+            position: absolute; bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: rgba(43,138,62,0.25);
+            border-radius: 4px; z-index: -1;
+        }
+        .gallery-hero p {
+            font-size: 0.98rem; color: var(--text-muted);
+            margin-bottom: 28px; max-width: 540px; line-height: 1.8;
+        }
+        .gallery-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .gallery-hero-trust {
+            display: flex; flex-wrap: wrap; gap: 22px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(27, 90, 158, 0.2);
+        }
+
+        .gallery-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .gallery-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+        .gallery-hero-image:hover img { transform: scale(1.06); }
+
+        .gallery-overlay-card {
+            position: absolute;
+            bottom: 22px; left: 22px; right: 22px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 18px 20px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .gallery-overlay-card .stat strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.1;
+        }
+        .gallery-overlay-card .stat span {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .gallery-overlay-card .stat { position: relative; }
+        .gallery-overlay-card .stat + .stat::before {
+            content: "";
+            position: absolute;
+            left: -5px; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ========== GALLERY SECTION ========== */
+        .gallery-section { background: var(--light-bg); }
+
+        /* Filter buttons */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .filter-btn i { font-size: 0.82rem; color: var(--primary-blue); }
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(27,90,158,0.28);
+        }
+        .filter-btn.active i { color: #fff; }
+
+        /* Gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            aspect-ratio: 4 / 3.2;
+            background: #eef6fc;
+            transition: var(--transition);
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-strong);
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,46,89,0.85) 0%, rgba(11,46,89,0.25) 45%, transparent 75%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 16px;
+            color: #fff;
+            opacity: 0.95;
+            transition: var(--transition);
+        }
+        .gallery-item-category {
+            display: inline-block;
+            background: var(--primary-green);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            align-self: flex-start;
+        }
+        .gallery-item-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            line-height: 1.3;
+        }
+        .gallery-item-desc {
+            font-size: 0.72rem;
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+        .gallery-zoom-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.82rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-zoom-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ========== LIGHTBOX MODAL ========== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 18, 38, 0.92);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        .lightbox-image-wrap {
+            position: relative;
+            width: 100%;
+            max-height: 68vh;
+            background: #0b2e59;
+            overflow: hidden;
+        }
+        .lightbox-image-wrap img {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .lightbox-info {
+            padding: 20px 24px 24px;
+        }
+        .lightbox-info .lb-category {
+            display: inline-block;
+            background: rgba(43,138,62,0.12);
+            color: var(--primary-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .lightbox-info h3 {
+            font-size: 1.25rem;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+        }
+        .lightbox-info p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            z-index: 5;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover { background: var(--primary-red); transform: rotate(90deg); }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 34%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            z-index: 5;
+            transition: var(--transition);
+        }
+        .lightbox-nav:hover { background: var(--primary-green); }
+        .lightbox-nav.prev { left: 14px; }
+        .lightbox-nav.next { right: 14px; }
+
+        /* ========== WHY CHOOSE US ========== */
+        .why-us { background: var(--white); }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+        .why-item {
+            display: flex; gap: 18px;
+            padding: 24px;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-green);
+            transition: var(--transition);
+        }
+        .why-item:nth-child(even) { border-left-color: var(--primary-blue); }
+        .why-item:hover {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            transform: translateX(5px);
+        }
+        .why-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--primary-red);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+        .why-item h4 { font-size: 1rem; color: var(--dark-blue); margin-bottom: 4px; }
+        .why-item p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials { background: var(--light-bg); }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        /* ========== FOOTER BOTTOM ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1080px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .gallery-hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .gallery-hero p { margin-left: auto; margin-right: auto; }
+            .gallery-hero-buttons, .gallery-hero-trust { justify-content: center; }
+            .gallery-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+            .gallery-hero { padding: 60px 0 90px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .gallery-filters { gap: 8px; }
+            .filter-btn { padding: 8px 16px; font-size: 0.8rem; }
+        }
+        @media (max-width: 480px) {
+            .gallery-hero h1 { font-size: 1.9rem; }
+            .gallery-overlay-card { padding: 12px; bottom: 12px; left: 12px; right: 12px; gap: 6px; }
+            .gallery-overlay-card .stat strong { font-size: 1rem; }
+            .gallery-overlay-card .stat span { font-size: 0.6rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .lightbox-info { padding: 16px 18px 20px; }
+            .lightbox-info h3 { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= GALLERY HERO ================= -->
+    <section class="gallery-hero">
+        <div class="container">
+            <div class="gallery-hero-grid">
+                <div class="gallery-hero-text">
+                    <div class="gallery-hero-badge">
+                        <i class="fas fa-images"></i> Our Photo Gallery
+                    </div>
+                    <h1>A Glimpse Into <span>Our Hospital</span></h1>
+                    <p>
+                        Explore our modern facilities, comfortable patient rooms, advanced medical equipment,
+                        and the caring team that makes Dhangadhi Sanjeevani Hospital a trusted place for healthcare.
+                    </p>
+                    <div class="gallery-hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="#gallery" class="btn btn-outline"><i class="fas fa-images"></i> View Gallery</a>
+                    </div>
+                    <div class="gallery-hero-trust">
+                        <div class="trust-item"><i class="fas fa-hospital"></i><div><strong>10+</strong><span>Years of Service</span></div></div>
+                        <div class="trust-item"><i class="fas fa-bed"></i><div><strong>100+</strong><span>Hospital Beds</span></div></div>
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>45+</strong><span>Expert Doctors</span></div></div>
+                    </div>
+                </div>
+
+                <div class="gallery-hero-visual">
+                    <div class="gallery-hero-image">
+                        <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Dhangadhi Sanjeevani Hospital">
+                        <div class="gallery-overlay-card">
+                            <div class="stat"><strong>12+</strong><span>Photo Albums</span></div>
+                            <div class="stat"><strong>50+</strong><span>Photos</span></div>
+                            <div class="stat"><strong>24/7</strong><span>Open Emergency</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY SECTION ================= -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Photo Gallery</span>
+                <h2>Explore Our <span>Facilities</span></h2>
+                <p>Click on any photo to view it in full size with details.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="gallery-filters" id="galleryFilters">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> All Photos</button>
+                <button class="filter-btn" data-filter="hospital"><i class="fas fa-hospital"></i> Hospital</button>
+                <button class="filter-btn" data-filter="rooms"><i class="fas fa-bed"></i> Rooms</button>
+                <button class="filter-btn" data-filter="equipment"><i class="fas fa-microscope"></i> Equipment</button>
+                <button class="filter-btn" data-filter="doctors"><i class="fas fa-user-md"></i> Doctors</button>
+                <button class="filter-btn" data-filter="events"><i class="fas fa-calendar-check"></i> Events</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+
+                <!-- Hospital -->
+                <div class="gallery-item" data-category="hospital"
+                     data-img="https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Hospital Main Building"
+                     data-desc="Our modern hospital building with comfortable patient areas and 24/7 emergency entrance."
+                     data-cat-label="Hospital">
+                    <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hospital Building">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Hospital</span>
+                        <div class="gallery-item-title">Hospital Main Building</div>
+                        <div class="gallery-item-desc">Modern facility with 24/7 emergency entrance</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Reception -->
+                <div class="gallery-item" data-category="hospital"
+                     data-img="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Reception & Waiting Area"
+                     data-desc="Spacious reception area designed for patient comfort and smooth service."
+                     data-cat-label="Hospital">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Reception">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Hospital</span>
+                        <div class="gallery-item-title">Reception & Waiting Area</div>
+                        <div class="gallery-item-desc">Comfortable waiting area for patients & families</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Rooms -->
+                <div class="gallery-item" data-category="rooms"
+                     data-img="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Patient Room"
+                     data-desc="Clean, spacious, and well-equipped patient room with nurse call system."
+                     data-cat-label="Rooms">
+                    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Patient Room">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Rooms</span>
+                        <div class="gallery-item-title">Patient Room</div>
+                        <div class="gallery-item-desc">Clean & comfortable rooms for recovery</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- ICU -->
+                <div class="gallery-item" data-category="rooms equipment"
+                     data-img="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Intensive Care Unit (ICU)"
+                     data-desc="Fully equipped ICU with modern life-support machines and continuous monitoring."
+                     data-cat-label="Rooms &amp; Equipment">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ICU">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">ICU</span>
+                        <div class="gallery-item-title">Intensive Care Unit (ICU)</div>
+                        <div class="gallery-item-desc">Modern life-support & monitoring equipment</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Equipment -->
+                <div class="gallery-item" data-category="equipment"
+                     data-img="https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Laboratory Services"
+                     data-desc="Advanced laboratory with automated analyzers for accurate diagnostics."
+                     data-cat-label="Equipment">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Laboratory">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Equipment</span>
+                        <div class="gallery-item-title">Laboratory Services</div>
+                        <div class="gallery-item-desc">Accurate diagnostic testing with modern analyzers</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <div class="gallery-item" data-category="equipment"
+                     data-img="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Operation Theatre"
+                     data-desc="Sterile, modern operation theatre equipped for advanced surgical procedures."
+                     data-cat-label="Equipment">
+                    <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Operation Theatre">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Equipment</span>
+                        <div class="gallery-item-title">Operation Theatre</div>
+                        <div class="gallery-item-desc">Modern surgical suite with strict sterility</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <div class="gallery-item" data-category="equipment"
+                     data-img="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Pharmacy Department"
+                     data-desc="Well-stocked pharmacy providing genuine medicines at affordable prices."
+                     data-cat-label="Equipment">
+                    <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pharmacy">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Equipment</span>
+                        <div class="gallery-item-title">Pharmacy Department</div>
+                        <div class="gallery-item-desc">Genuine medicines & health supplies</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Doctors -->
+                <div class="gallery-item" data-category="doctors"
+                     data-img="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Our Medical Team"
+                     data-desc="Experienced doctors and nurses dedicated to compassionate patient care."
+                     data-cat-label="Doctors">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Medical Team">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Doctors</span>
+                        <div class="gallery-item-title">Our Medical Team</div>
+                        <div class="gallery-item-desc">Experienced & compassionate doctors</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <div class="gallery-item" data-category="doctors"
+                     data-img="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Specialist Consultation"
+                     data-desc="One-on-one consultation with our expert specialists for accurate diagnosis."
+                     data-cat-label="Doctors">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Specialist Consultation">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Doctors</span>
+                        <div class="gallery-item-title">Specialist Consultation</div>
+                        <div class="gallery-item-desc">Expert OPD consultation & diagnosis</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Events -->
+                <div class="gallery-item" data-category="events"
+                     data-img="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Free Health Camp"
+                     data-desc="Community health camp providing free checkups and health awareness."
+                     data-cat-label="Events">
+                    <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Health Camp">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Events</span>
+                        <div class="gallery-item-title">Free Health Camp</div>
+                        <div class="gallery-item-desc">Community health awareness & free checkups</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <div class="gallery-item" data-category="events"
+                     data-img="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Health Awareness Program"
+                     data-desc="Regular health education programs for the local community."
+                     data-cat-label="Events">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Awareness Program">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Events</span>
+                        <div class="gallery-item-title">Health Awareness Program</div>
+                        <div class="gallery-item-desc">Community education & preventive care</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+                <!-- Vaccination -->
+                <div class="gallery-item" data-category="doctors events"
+                     data-img="https://images.unsplash.com/photo-1618015358954-1c9c4b1e9c1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                     data-title="Vaccination Program"
+                     data-desc="Childhood vaccination and immunization services for a healthier future."
+                     data-cat-label="Events &amp; Doctors">
+                    <img src="https://images.unsplash.com/photo-1618015358954-1c9c4b1e9c1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vaccination">
+                    <div class="gallery-item-overlay">
+                        <span class="gallery-item-category">Vaccination</span>
+                        <div class="gallery-item-title">Vaccination Program</div>
+                        <div class="gallery-item-desc">Safe vaccination for children & families</div>
+                    </div>
+                    <div class="gallery-zoom-icon"><i class="fas fa-expand"></i></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LIGHTBOX MODAL ================= -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button class="lightbox-nav next" id="lightboxNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            <div class="lightbox-image-wrap">
+                <img id="lightboxImage" src="" alt="">
+            </div>
+            <div class="lightbox-info">
+                <span class="lb-category" id="lightboxCategory">Hospital</span>
+                <h3 id="lightboxTitle">Title</h3>
+                <p id="lightboxDesc">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+    <section class="why-us section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Why Choose Us</span>
+                <h2>What Makes Us <span>Different</span></h2>
+                <p>We combine medical excellence with compassion to deliver the best possible care.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hospital"></i></div><div><h4>Modern Facilities</h4><p>State-of-the-art medical infrastructure designed for patient comfort and safety.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div><div><h4>Compassionate Care</h4><p>We treat every patient with dignity, respect, and genuine empathy.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><div><h4>Hygiene & Safety</h4><p>Strict infection control protocols for a safe healing environment.</p></div></div>
+                <div class="why-item"><div class="why-icon"><i class="fas fa-money-bill-wave"></i></div><div><h4>Affordable Prices</h4><p>Quality healthcare accessible and affordable for everyone.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Testimonials</span>
+                <h2>What Our <span>Patients</span> Say</h2>
+                <p>Real experiences from patients who trusted our care.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The hospital environment is very clean and well-organized. The staff were caring and professional throughout our visit."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Ramesh Adhikari</h5><span>Dhangadhi</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Modern equipment and experienced doctors. I felt confident and well cared for during my treatment."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Sunita Chaudhary</h5><span>Attariya</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Affordable treatment with quality care. The facilities are clean and the staff is very helpful."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=8" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Bikash Thapa</h5><span>Kailali</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Medical Assistance?</h2>
+                    <p>Book an appointment with our specialists today.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="appointment.html" class="btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= GALLERY SCRIPT ================= -->
+    <script>
+        /* ---------- FILTER BUTTONS ---------- */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                galleryItems.forEach(item => {
+                    const categories = (item.dataset.category || '').split(' ');
+                    const show = filter === 'all' || categories.includes(filter);
+                    item.style.display = show ? 'block' : 'none';
+                });
+            });
+        });
+
+        /* ---------- LIGHTBOX ---------- */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+        const lightboxCategory = document.getElementById('lightboxCategory');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        let visibleItems = [];
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            visibleItems = Array.from(galleryItems).filter(i => i.style.display !== 'none');
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightbox() {
+            const item = visibleItems[currentIndex];
+            if (!item) return;
+            lightboxImage.src = item.dataset.img;
+            lightboxImage.alt = item.dataset.title;
+            lightboxTitle.textContent = item.dataset.title;
+            lightboxDesc.textContent = item.dataset.desc;
+            lightboxCategory.textContent = item.dataset.catLabel;
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function nextLightbox() {
+            if (visibleItems.length === 0) return;
+            currentIndex = (currentIndex + 1) % visibleItems.length;
+            updateLightbox();
+        }
+
+        function prevLightbox() {
+            if (visibleItems.length === 0) return;
+            currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+            updateLightbox();
+        }
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const visible = Array.from(galleryItems).filter(i => i.style.display !== 'none');
+                const idx = visible.indexOf(item);
+                openLightbox(idx >= 0 ? idx : 0);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', nextLightbox);
+        lightboxPrev.addEventListener('click', prevLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('show')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextLightbox();
+            if (e.key === 'ArrowLeft') prevLightbox();
+        });
+
+        /* ---------- BACK TO TOP & YEAR ---------- */
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

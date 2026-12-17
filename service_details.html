@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Care | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Dhangadhi Sanjeevani Hospital Pvt. Ltd. - Emergency Care, Maternity, Laboratory, Radiology, Dental, and Pharmacy services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+        }
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== SERVICE HERO (CLEAN BORDERLESS IMAGE + OVERLAY CARD) ========== */
+        .service-hero {
+            position: relative;
+            padding: 80px 0 110px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .service-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .service-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .service-hero-badge i { color: var(--primary-red); }
+        .service-hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 20px;
+        }
+        .service-hero h1 span { color: var(--primary-red); }
+        .service-hero p {
+            font-size: 1rem; color: var(--text-muted);
+            margin-bottom: 30px; max-width: 540px; line-height: 1.8;
+        }
+        .service-hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+        .service-hero-trust {
+            display: flex; flex-wrap: wrap; gap: 24px;
+            padding-top: 20px; border-top: 1px dashed rgba(27, 90, 158, 0.2);
+        }
+
+        /* BORDERLESS HERO IMAGE — NO ::after OVERLAY */
+        .service-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .service-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+            border: none;
+        }
+        .service-hero-image:hover img { transform: scale(1.06); }
+
+        /* DYNAMIC OVERLAY CONTENT CARD (based on service) */
+        .hero-overlay-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 16px 18px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .hero-overlay-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; color: #ffd166;
+            flex-shrink: 0;
+        }
+        .hero-overlay-text small {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffd166;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .hero-overlay-text strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #fff;
+        }
+        .hero-overlay-text span {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.88;
+            margin-top: 2px;
+        }
+
+        /* ========== SERVICE DETAILS ========== */
+        .service-details { background: var(--white); padding: 70px 0; }
+        .service-details-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .service-sidebar {
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: sticky;
+            top: 100px;
+        }
+        .service-sidebar h3 {
+            font-size: 1.1rem; color: var(--dark-blue);
+            margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 2px solid rgba(27,90,158,0.1);
+        }
+        .service-sidebar-list { display: flex; flex-direction: column; gap: 8px; }
+        .service-sidebar-list a {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px; border-radius: 10px;
+            background: var(--white); color: var(--text-dark);
+            font-size: 0.88rem; font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid #eef2f7;
+        }
+        .service-sidebar-list a i {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: rgba(27,90,158,0.1); color: var(--primary-blue);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.88rem; flex-shrink: 0;
+        }
+        .service-sidebar-list a:hover,
+        .service-sidebar-list a.active {
+            background: var(--primary-blue); color: var(--white);
+            transform: translateX(4px);
+        }
+        .service-sidebar-list a:hover i,
+        .service-sidebar-list a.active i {
+            background: rgba(255,255,255,0.2); color: #fff;
+        }
+
+        .service-main {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        .service-main-header {
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 24px; padding-bottom: 20px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .service-main-icon {
+            width: 68px; height: 68px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(27,90,158,0.12), rgba(43,138,62,0.12));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--primary-blue); flex-shrink: 0;
+        }
+        .service-main-header h2 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            color: var(--dark-blue); margin-bottom: 6px;
+        }
+        .service-main-header p { font-size: 0.9rem; color: var(--text-muted); }
+        .service-main p {
+            font-size: 0.94rem; color: var(--text-muted);
+            line-height: 1.85; margin-bottom: 18px;
+        }
+        .service-features-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin: 24px 0 28px;
+        }
+        .service-feature-item {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 16px; background: var(--light-bg);
+            border-radius: 12px; border-left: 3px solid var(--primary-green);
+        }
+        .service-feature-item i {
+            color: var(--primary-green); font-size: 1rem;
+            margin-top: 2px; flex-shrink: 0;
+        }
+        .service-feature-item span {
+            font-size: 0.86rem; color: var(--text-dark); line-height: 1.5;
+        }
+        .service-info-box {
+            background: linear-gradient(135deg, #e8f2fc, #e9f7ec);
+            border-radius: 12px; padding: 22px 24px; margin: 24px 0;
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        }
+        .service-info-box i { font-size: 1.8rem; color: var(--primary-red); flex-shrink: 0; }
+        .service-info-box h4 { font-size: 1rem; color: var(--dark-blue); margin-bottom: 4px; }
+        .service-info-box p { font-size: 0.86rem; color: var(--text-muted); margin: 0; }
+
+        /* ========== HOW IT WORKS ========== */
+        .how-it-works { background: var(--light-bg); }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .step-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+        .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+        .step-number {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 16px;
+            font-size: 1rem;
+        }
+        .step-card i {
+            font-size: 1.7rem; color: var(--primary-red); margin-bottom: 12px;
+        }
+        .step-card h4 { font-size: 1rem; color: var(--dark-blue); margin-bottom: 8px; }
+        .step-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ========== OTHER SERVICES ========== */
+        .other-services { background: var(--white); }
+        .other-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ========== SERVICE TESTIMONIALS ========== */
+        .service-testimonials { background: var(--light-bg); }
+        .service-testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ========== SERVICE FAQ (LEFT FAQ + RIGHT IMAGE) ========== */
+        .service-faq { background: var(--white); }
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .faq-item {
+            background: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eef2f7;
+            transition: var(--transition);
+        }
+        .faq-item.open {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-color: rgba(27,90,158,0.2);
+        }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 18px 22px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--primary-green);
+            font-size: 0.85rem;
+        }
+        .faq-item.open .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            padding: 0 22px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 260px;
+            padding-bottom: 20px;
+        }
+        .faq-answer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .faq-side-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            height: 100%;
+            min-height: 420px;
+        }
+        .faq-side-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+        .faq-side-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,46,89,0.78) 0%, transparent 60%);
+        }
+        .faq-side-content {
+            position: absolute;
+            bottom: 28px;
+            left: 28px;
+            right: 28px;
+            color: var(--white);
+            z-index: 2;
+        }
+        .faq-side-content small {
+            display: inline-block;
+            background: var(--primary-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .faq-side-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .faq-side-content p {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .faq-side-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .faq-side-btn:hover {
+            background: var(--white);
+            color: var(--primary-red);
+            transform: translateY(-2px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .service-details-layout { grid-template-columns: 1fr; }
+            .service-sidebar { position: static; }
+            .service-sidebar-list { flex-direction: row; flex-wrap: wrap; }
+            .service-sidebar-list a { flex: 1 1 calc(50% - 8px); }
+            .steps-grid { grid-template-columns: repeat(2, 1fr); }
+            .other-services-grid,
+            .service-testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+            .faq-side-image { min-height: 340px; }
+        }
+        @media (max-width: 900px) {
+            .service-hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .service-hero p { margin-left: auto; margin-right: auto; }
+            .service-hero-buttons, .service-hero-trust { justify-content: center; }
+            .service-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info, .top-bar-social { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .service-main { padding: 26px; }
+            .service-features-grid { grid-template-columns: 1fr; }
+            .service-sidebar-list a { flex: 1 1 100%; }
+            .service-hero { padding: 60px 0 90px; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .other-services-grid,
+            .service-testimonials-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .top-bar-info span { font-size: 0.7rem; padding: 3px 9px; }
+            .service-hero h1 { font-size: 2rem; }
+            .service-main { padding: 20px; }
+            .hero-overlay-card { bottom: 12px; left: 12px; right: 12px; padding: 12px; gap: 10px; }
+            .hero-overlay-icon { width: 36px; height: 36px; font-size: 0.95rem; }
+            .hero-overlay-text strong { font-size: 0.82rem; }
+            .hero-overlay-text span { font-size: 0.68rem; }
+        }
+
+        /* ========== FOOTER BOTTOM (LEFT / RIGHT SPLIT) ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0;
+            font-size: 0.8rem;
+        }
+        .footer-bottom-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .footer-copy {
+            margin: 0;
+            opacity: 0.85;
+            text-align: left;
+        }
+        .footer-developed {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-align: right;
+            margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .footer-developed a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+            .footer-copy, .footer-developed {
+                text-align: center;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span> Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle active">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-heartbeat"></i></div>
+                            <div><strong>Emergency Care</strong><span>24/7 critical support</span></div>
+                        </a>
+                        <a href="service_details.html#maternity" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-baby"></i></div>
+                            <div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div>
+                        </a>
+                        <a href="service_details.html#laboratory" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-microscope"></i></div>
+                            <div><strong>Laboratory</strong><span>Fast & accurate tests</span></div>
+                        </a>
+                        <a href="service_details.html#radiology" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-x-ray"></i></div>
+                            <div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div>
+                        </a>
+                        <a href="service_details.html#dental" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-tooth"></i></div>
+                            <div><strong>Dental Care</strong><span>Complete dental treatments</span></div>
+                        </a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item">
+                            <div class="dd-icon"><i class="fas fa-pills"></i></div>
+                            <div><strong>Pharmacy</strong><span>Genuine medicines</span></div>
+                        </a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <a href="appointment.html" class="btn-book">
+                        <span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= SERVICE HERO ================= -->
+    <section class="service-hero" id="serviceHero">
+        <div class="container">
+            <div class="service-hero-grid">
+                <div class="service-hero-text">
+                    <div class="service-hero-badge" id="heroBadge">
+                        <i class="fas fa-heartbeat"></i> 24/7 Critical Support
+                    </div>
+                    <h1 id="heroTitle">Emergency <span>Care</span></h1>
+                    <p id="heroDesc">
+                        Round-the-clock emergency medical services with modern life-saving equipment,
+                        experienced emergency physicians, and rapid-response ambulance support.
+                    </p>
+                    <div class="service-hero-buttons">
+                        <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                        <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Contact Us</a>
+                    </div>
+                    <div class="service-hero-trust">
+                        <div class="trust-item"><i class="fas fa-clock"></i><div><strong>24/7</strong><span>Always Open</span></div></div>
+                        <div class="trust-item"><i class="fas fa-ambulance"></i><div><strong>Fast</strong><span>Ambulance Response</span></div></div>
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>Expert</strong><span>Emergency Team</span></div></div>
+                    </div>
+                </div>
+
+                <div class="service-hero-visual">
+                    <div class="service-hero-image">
+                        <img id="heroImage"
+                             src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                             alt="Emergency Care">
+                        <!-- Dynamic overlay card based on service -->
+                        <div class="hero-overlay-card">
+                            <div class="hero-overlay-icon" id="overlayIcon">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <div class="hero-overlay-text">
+                                <small id="overlaySmall">24/7 EMERGENCY</small>
+                                <strong id="overlayTitle">Emergency Hotline</strong>
+                                <span id="overlayDesc">091-XXXXXX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICE DETAILS ================= -->
+    <section class="service-details">
+        <div class="container">
+            <div class="service-details-layout">
+
+                <!-- SIDEBAR -->
+                <aside class="service-sidebar">
+                    <h3><i class="fas fa-list me-2"></i> All Services</h3>
+                    <div class="service-sidebar-list" id="serviceSidebarList">
+                        <a href="#emergency" data-service="emergency"><i class="fas fa-heartbeat"></i> Emergency Care</a>
+                        <a href="#maternity" data-service="maternity"><i class="fas fa-baby"></i> Maternity & Child</a>
+                        <a href="#laboratory" data-service="laboratory"><i class="fas fa-microscope"></i> Laboratory</a>
+                        <a href="#radiology" data-service="radiology"><i class="fas fa-x-ray"></i> Radiology & Imaging</a>
+                        <a href="#dental" data-service="dental"><i class="fas fa-tooth"></i> Dental Care</a>
+                        <a href="#pharmacy" data-service="pharmacy"><i class="fas fa-pills"></i> Pharmacy</a>
+                    </div>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="service-main" id="serviceMainContent">
+                    <div class="service-main-header">
+                        <div class="service-main-icon" id="mainIcon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div>
+                            <h2 id="mainTitle">Emergency Care</h2>
+                            <p id="mainSubtitle">24/7 critical support</p>
+                        </div>
+                    </div>
+
+                    <div id="mainDescription">
+                        <p>Our emergency department operates 24 hours a day, 7 days a week, providing immediate medical attention for critical conditions such as accidents, cardiac events, respiratory distress, and other urgent medical situations.</p>
+                        <p>Equipped with modern life-saving equipment, our experienced emergency physicians, nurses, and paramedics are trained to respond rapidly and effectively to save lives.</p>
+                    </div>
+
+                    <div class="service-features-grid" id="mainFeatures">
+                        <div class="service-feature-item"><i class="fas fa-check-circle"></i><span>24/7 emergency medical staff on duty</span></div>
+                        <div class="service-feature-item"><i class="fas fa-check-circle"></i><span>Modern life-saving equipment and ICU backup</span></div>
+                        <div class="service-feature-item"><i class="fas fa-check-circle"></i><span>Rapid ambulance dispatch and trauma care</span></div>
+                        <div class="service-feature-item"><i class="fas fa-check-circle"></i><span>Immediate diagnostic and imaging support</span></div>
+                    </div>
+
+                    <div class="service-info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>Need Immediate Assistance?</h4>
+                            <p>Call our emergency hotline at <strong>+977-091-XXXXXX</strong> for immediate support.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how-it-works section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">How It Works</span>
+                <h2>Simple Steps to <span>Get Care</span></h2>
+                <p>Getting the medical care you need is easy and convenient.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>Contact Us</h4>
+                    <p>Call us or book online to schedule your visit or ask for emergency help.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <i class="fas fa-calendar-check"></i>
+                    <h4>Book Appointment</h4>
+                    <p>Choose your preferred date and time with the relevant specialist.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <i class="fas fa-user-md"></i>
+                    <h4>Consultation</h4>
+                    <p>Meet our expert doctors for a thorough examination and diagnosis.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Treatment & Follow-up</h4>
+                    <p>Receive your treatment plan and ongoing follow-up support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OTHER SERVICES ================= -->
+    <section class="other-services section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Explore More</span>
+                <h2>Other <span>Services</span></h2>
+                <p>We offer a wide range of medical services with modern equipment and experienced professionals.</p>
+            </div>
+            <div class="other-services-grid" id="otherServicesGrid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>Maternity & Child Care</h3>
+                    <p>Complete obstetric and pediatric care for safe motherhood and healthy children.</p>
+                    <a href="#maternity" class="package-btn" style="margin-top:14px;">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>Laboratory Services</h3>
+                    <p>Accurate diagnostic testing with modern laboratory facilities and quick reports.</p>
+                    <a href="#laboratory" class="package-btn" style="margin-top:14px;">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-x-ray"></i></div>
+                    <h3>Radiology & Imaging</h3>
+                    <p>Digital X-ray, ultrasound, and imaging services for precise diagnosis.</p>
+                    <a href="#radiology" class="package-btn" style="margin-top:14px;">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICE TESTIMONIALS ================= -->
+    <section class="service-testimonials section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Testimonials</span>
+                <h2>What Our <span>Patients</span> Say</h2>
+                <p>Real experiences from patients who trusted our care.</p>
+            </div>
+            <div class="service-testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The emergency team responded immediately when my father needed urgent care. Their quick action saved his life. Forever grateful."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Ramesh Adhikari</h5><span>Dhangadhi</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The doctors and nurses were very professional and caring. The facilities are clean and modern. Highly recommended."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Sunita Chaudhary</h5><span>Attariya</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Affordable treatment with quality care. The staff explained everything clearly and made us feel comfortable."</p>
+                    <div class="testimonial-user">
+                        <img src="https://i.pravatar.cc/100?img=8" alt="Patient" class="testimonial-avatar">
+                        <div><h5>Bikash Thapa</h5><span>Kailali</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICE FAQ (LEFT FAQ + RIGHT IMAGE) ================= -->
+    <section class="service-faq section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">FAQ</span>
+                <h2>Frequently Asked <span>Questions</span></h2>
+                <p>Answers to common questions about this service.</p>
+            </div>
+
+            <div class="faq-layout">
+                <!-- LEFT: FAQ Accordion -->
+                <div class="faq-list" id="serviceFaqList">
+                    <div class="faq-item open">
+                        <button class="faq-question">How do I book an appointment for this service? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>You can book by calling us at +977-091-XXXXXX, using our online appointment form, or visiting our reception desk directly.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What are the timings for this service? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Emergency services are available 24/7. Other services operate Sunday to Friday, 8:00 AM to 6:00 PM.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do you accept health insurance? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Yes, we accept insurance from major providers in Nepal. Please bring your insurance card and ID when you visit.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What documents should I bring? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Please bring your citizenship/ID card, insurance card (if any), previous medical reports, and doctor's referral if available.</p></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Image + Support Card -->
+                <div class="faq-side-image">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Hospital Support Team">
+                    <div class="faq-side-content">
+                        <small>NEED HELP?</small>
+                        <h3>Still have questions? We're here for you.</h3>
+                        <p>Our friendly support team is available 24/7 to assist you with any queries.</p>
+                        <a href="tel:+977091XXXXXX" class="faq-side-btn"><i class="fas fa-phone-alt"></i> Call Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Emergency Help?</h2>
+                    <p>Our team is available 24/7 to provide immediate medical assistance.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="tel:+977091XXXXXX" class="btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    <a href="appointment.html" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FOOTER BOTTOM: LEFT / RIGHT SPLIT -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= SERVICE DATA + SWITCHER SCRIPT ================= -->
+    <script>
+        const servicesData = {
+            emergency: {
+                badge: '24/7 Critical Support',
+                badgeIcon: 'fas fa-heartbeat',
+                title: 'Emergency <span>Care</span>',
+                desc: 'Round-the-clock emergency medical services with modern life-saving equipment, experienced emergency physicians, and rapid-response ambulance support.',
+                heroImage: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-ambulance',
+                overlaySmall: '24/7 EMERGENCY',
+                overlayTitle: 'Emergency Hotline',
+                overlayDesc: '091-XXXXXX',
+                mainIcon: 'fas fa-heartbeat',
+                mainTitle: 'Emergency Care',
+                mainSubtitle: '24/7 critical support',
+                paragraphs: [
+                    'Our emergency department operates 24 hours a day, 7 days a week, providing immediate medical attention for critical conditions such as accidents, cardiac events, respiratory distress, and other urgent medical situations.',
+                    'Equipped with modern life-saving equipment, our experienced emergency physicians, nurses, and paramedics are trained to respond rapidly and effectively to save lives.'
+                ],
+                features: [
+                    '24/7 emergency medical staff on duty',
+                    'Modern life-saving equipment and ICU backup',
+                    'Rapid ambulance dispatch and trauma care',
+                    'Immediate diagnostic and imaging support'
+                ],
+                faqs: [
+                    { q: 'How do I book an appointment for emergency care?', a: 'For emergencies, call our 24/7 hotline immediately at +977-091-XXXXXX or visit our emergency department directly. No prior appointment is required for critical cases.' },
+                    { q: 'Is the emergency department open 24/7?', a: 'Yes, our emergency department operates 24 hours a day, 7 days a week, including holidays.' },
+                    { q: 'Do you provide ambulance services?', a: 'Yes, we provide 24/7 ambulance service with trained paramedics for emergencies. Call our emergency number for immediate assistance.' },
+                    { q: 'What should I bring for emergency admission?', a: 'Bring your ID/citizenship card, insurance details if available, and any previous medical records or prescriptions if accessible.' }
+                ]
+            },
+            maternity: {
+                badge: 'Safe Motherhood Care',
+                badgeIcon: 'fas fa-baby',
+                title: 'Maternity & <span>Child Care</span>',
+                desc: 'Comprehensive obstetric and pediatric services ensuring safe motherhood, healthy deliveries, and complete care for your newborn.',
+                heroImage: 'https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-baby',
+                overlaySmall: 'MATERNITY SUPPORT',
+                overlayTitle: 'Mother & Child Care',
+                overlayDesc: 'Safe delivery & pediatric care',
+                mainIcon: 'fas fa-baby',
+                mainTitle: 'Maternity & Child Care',
+                mainSubtitle: 'Safe motherhood care',
+                paragraphs: [
+                    'Our maternity and child care department offers complete obstetric and pediatric services, from prenatal checkups and safe delivery to postnatal care and newborn screening.',
+                    'With experienced gynecologists, pediatricians, and specially trained nursing staff, we ensure both mother and child receive the highest standard of care in a comfortable environment.'
+                ],
+                features: [
+                    'Prenatal and postnatal care programs',
+                    'Safe normal delivery and C-section facilities',
+                    'Neonatal intensive care (NICU) support',
+                    'Pediatric consultation and vaccination services'
+                ],
+                faqs: [
+                    { q: 'What prenatal checkup packages do you offer?', a: 'We offer complete prenatal packages including regular checkups, ultrasound scans, blood tests, and nutritional guidance throughout pregnancy.' },
+                    { q: 'Do you provide both normal delivery and C-section?', a: 'Yes, we have experienced gynecologists and modern operation theatre facilities for both normal and cesarean deliveries.' },
+                    { q: 'Is a pediatrician available after birth?', a: 'Yes, a pediatrician is available to examine the newborn and provide ongoing child care and vaccination support.' },
+                    { q: 'Can I bring a companion during delivery?', a: 'Yes, we allow one companion in the maternity ward as per our hospital policy for emotional support.' }
+                ]
+            },
+            laboratory: {
+                badge: 'Fast & Accurate Tests',
+                badgeIcon: 'fas fa-microscope',
+                title: 'Laboratory <span>Services</span>',
+                desc: 'Accurate diagnostic testing with modern laboratory facilities, automated analyzers, and quick report delivery.',
+                heroImage: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-microscope',
+                overlaySmall: 'LABORATORY',
+                overlayTitle: 'Fast & Accurate Reports',
+                overlayDesc: 'Modern diagnostic testing',
+                mainIcon: 'fas fa-microscope',
+                mainTitle: 'Laboratory Services',
+                mainSubtitle: 'Fast & accurate tests',
+                paragraphs: [
+                    'Our in-house laboratory is equipped with modern automated analyzers and operated by qualified lab technicians to deliver fast, accurate, and reliable test results.',
+                    'We offer a complete range of pathology and diagnostic tests including hematology, biochemistry, microbiology, serology, and routine health screening packages.'
+                ],
+                features: [
+                    'Complete blood count and biochemistry panels',
+                    'Hormone, serology, and microbiology testing',
+                    'Same-day reporting for most routine tests',
+                    'Home sample collection available on request'
+                ],
+                faqs: [
+                    { q: 'How long does it take to get lab reports?', a: 'Most routine test reports are available within the same day. Specialized tests may take 24–48 hours.' },
+                    { q: 'Do you offer home sample collection?', a: 'Yes, home sample collection is available for selected areas on request with a small convenience fee.' },
+                    { q: 'Do I need to fast for blood tests?', a: 'Some tests like blood sugar and lipid profile require 8–12 hours of fasting. Our staff will inform you when booking.' },
+                    { q: 'Can I get my reports online?', a: 'Yes, you can collect physical reports at the lab counter or request digital copies via email/WhatsApp.' }
+                ]
+            },
+            radiology: {
+                badge: 'Precise Diagnosis',
+                badgeIcon: 'fas fa-x-ray',
+                title: 'Radiology & <span>Imaging</span>',
+                desc: 'Digital X-ray, ultrasound, and advanced imaging services for precise and timely diagnosis.',
+                heroImage: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-x-ray',
+                overlaySmall: 'RADIOLOGY',
+                overlayTitle: 'Digital X-Ray & Ultrasound',
+                overlayDesc: 'Accurate & timely imaging',
+                mainIcon: 'fas fa-x-ray',
+                mainTitle: 'Radiology & Imaging',
+                mainSubtitle: 'X-ray, ultrasound & more',
+                paragraphs: [
+                    'Our radiology department provides digital X-ray, ultrasonography, and other imaging services using modern equipment to support accurate and timely diagnosis.',
+                    'Our experienced radiologists and technicians work closely with your treating doctor to ensure the right imaging investigation and clear, prompt reporting.'
+                ],
+                features: [
+                    'Digital X-ray with low radiation exposure',
+                    'Ultrasound and Doppler imaging',
+                    'Portable imaging for bedridden patients',
+                    'Fast report turnaround with specialist review'
+                ],
+                faqs: [
+                    { q: 'Do I need an appointment for X-ray or ultrasound?', a: 'Walk-ins are accepted for most X-rays. Ultrasound may require an appointment depending on the type and doctor referral.' },
+                    { q: 'Is ultrasound safe for pregnant women?', a: 'Yes, obstetric ultrasound is safe and routinely performed to monitor fetal health and development.' },
+                    { q: 'How soon will I get my imaging report?', a: 'Most X-ray reports are available within a few hours, and ultrasound reports on the same day after specialist review.' },
+                    { q: 'Should I fast before an ultrasound?', a: 'Abdominal ultrasound often requires fasting. Our staff will give you specific instructions when you book.' }
+                ]
+            },
+            dental: {
+                badge: 'Complete Dental Treatments',
+                badgeIcon: 'fas fa-tooth',
+                title: 'Dental <span>Care</span>',
+                desc: 'Comprehensive dental treatments from routine checkups and cleaning to advanced restorative and surgical procedures.',
+                heroImage: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-tooth',
+                overlaySmall: 'DENTAL CARE',
+                overlayTitle: 'Healthy Smile for Life',
+                overlayDesc: 'Painless & modern dentistry',
+                mainIcon: 'fas fa-tooth',
+                mainTitle: 'Dental Care',
+                mainSubtitle: 'Complete dental treatments',
+                paragraphs: [
+                    'Our dental department offers comprehensive oral healthcare for all age groups, from routine checkups and scaling to fillings, root canal treatment, extractions, and prosthetic work.',
+                    'We emphasize painless dentistry, strict sterilization protocols, and patient education to help you maintain healthy teeth and gums for life.'
+                ],
+                features: [
+                    'Routine dental checkups and scaling',
+                    'Tooth-colored fillings and root canal treatment',
+                    'Extractions and minor oral surgery',
+                    'Dentures, crowns, and cosmetic dental care'
+                ],
+                faqs: [
+                    { q: 'How often should I visit the dentist?', a: 'We recommend a dental checkup and cleaning at least every 6 months to catch problems early.' },
+                    { q: 'Is root canal treatment painful?', a: 'Modern anesthesia makes root canal treatment virtually painless. Most patients report only mild discomfort afterward.' },
+                    { q: 'Do you treat children as well as adults?', a: 'Yes, we provide dental care for all age groups, including gentle child-friendly treatments.' },
+                    { q: 'Do you offer dentures and crowns?', a: 'Yes, we provide complete and partial dentures, crowns, bridges, and other restorative dental services.' }
+                ]
+            },
+            pharmacy: {
+                badge: 'Genuine Medicines',
+                badgeIcon: 'fas fa-pills',
+                title: 'Pharmacy <span>Services</span>',
+                desc: 'Well-stocked in-house pharmacy providing genuine medicines, health products, and professional guidance at affordable prices.',
+                heroImage: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                overlayIcon: 'fas fa-pills',
+                overlaySmall: 'PHARMACY',
+                overlayTitle: 'Genuine Medicines',
+                overlayDesc: 'Affordable & trusted',
+                mainIcon: 'fas fa-pills',
+                mainTitle: 'Pharmacy',
+                mainSubtitle: 'Genuine medicines',
+                paragraphs: [
+                    'Our in-house pharmacy is well-stocked with genuine medicines, surgical supplies, and health products, making it convenient for patients to get prescribed medicines immediately.',
+                    'Qualified pharmacists are available to guide patients on correct dosage, possible side effects, and safe medication use at affordable prices.'
+                ],
+                features: [
+                    'Wide stock of genuine branded and generic medicines',
+                    'Qualified pharmacist consultation',
+                    'Surgical and medical supplies available',
+                    'Convenient in-house access for admitted and OPD patients'
+                ],
+                faqs: [
+                    { q: 'Is the pharmacy open 24/7?', a: 'Yes, our pharmacy operates 24/7 to support emergency and admitted patients as well as OPD needs.' },
+                    { q: 'Are your medicines genuine?', a: 'Yes, we source medicines from authorized distributors and maintain proper cold-chain and storage standards.' },
+                    { q: 'Do you offer generic alternatives?', a: 'Yes, our pharmacists can suggest safe generic alternatives where available to reduce treatment costs.' },
+                    { q: 'Can the pharmacist explain my prescription?', a: 'Absolutely. Our qualified pharmacists will explain dosage, timing, and potential side effects of your medicines.' }
+                ]
+            }
+        };
+
+        function renderService(key) {
+            const data = servicesData[key] || servicesData.emergency;
+
+            document.title = data.mainTitle + ' | Dhangadhi Sanjeevani Hospital Pvt. Ltd.';
+            document.getElementById('heroBadge').innerHTML = `<i class="${data.badgeIcon}"></i> ${data.badge}`;
+            document.getElementById('heroTitle').innerHTML = data.title;
+            document.getElementById('heroDesc').textContent = data.desc;
+            document.getElementById('heroImage').src = data.heroImage;
+            document.getElementById('heroImage').alt = data.mainTitle;
+
+            // Dynamic overlay card
+            document.getElementById('overlayIcon').innerHTML = `<i class="${data.overlayIcon}"></i>`;
+            document.getElementById('overlaySmall').textContent = data.overlaySmall;
+            document.getElementById('overlayTitle').textContent = data.overlayTitle;
+            document.getElementById('overlayDesc').textContent = data.overlayDesc;
+
+            document.getElementById('mainIcon').innerHTML = `<i class="${data.mainIcon}"></i>`;
+            document.getElementById('mainTitle').textContent = data.mainTitle;
+            document.getElementById('mainSubtitle').textContent = data.mainSubtitle;
+
+            document.getElementById('mainDescription').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+            document.getElementById('mainFeatures').innerHTML = data.features.map(f => `
+                <div class="service-feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+
+            // Dynamic FAQ content
+            const faqList = document.getElementById('serviceFaqList');
+            faqList.innerHTML = data.faqs.map((faq, idx) => `
+                <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                    <button class="faq-question">${faq.q} <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>${faq.a}</p></div>
+                </div>
+            `).join('');
+
+            // Re-bind FAQ accordion events for newly inserted items
+            bindFaqAccordion();
+
+            document.querySelectorAll('#serviceSidebarList a').forEach(a => {
+                a.classList.toggle('active', a.dataset.service === key);
+            });
+        }
+
+        // Reusable FAQ accordion binding
+        function bindFaqAccordion() {
+            document.querySelectorAll('.faq-question').forEach(q => {
+                // Remove existing listener by cloning node (safe re-bind)
+                const newQ = q.cloneNode(true);
+                q.parentNode.replaceChild(newQ, q);
+                newQ.addEventListener('click', () => {
+                    const item = newQ.parentElement;
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+        }
+
+        function initService() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            const key = servicesData[hash] ? hash : 'emergency';
+            renderService(key);
+        }
+
+        document.querySelectorAll('#serviceSidebarList a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const key = this.dataset.service;
+                window.location.hash = key;
+                renderService(key);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Other service card buttons inside the page
+        document.querySelectorAll('.other-services-grid a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const key = this.getAttribute('href').replace('#', '');
+                if (servicesData[key]) {
+                    window.location.hash = key;
+                    renderService(key);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Navbar dropdown links
+        document.querySelectorAll('.dropdown-menu .dropdown-item').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('service_details.html#')) {
+                    e.preventDefault();
+                    const key = href.split('#')[1];
+                    window.location.hash = key;
+                    renderService(key);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    const navLinks = document.getElementById('navLinks');
+                    const menuToggle = document.getElementById('menuToggle');
+                    if (navLinks) navLinks.classList.remove('active');
+                    if (menuToggle) {
+                        const icon = menuToggle.querySelector('i');
+                        if (icon) { icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }
+                    }
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', initService);
+        window.addEventListener('DOMContentLoaded', () => {
+            initService();
+            bindFaqAccordion(); // bind initial FAQ items
+        });
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // Year
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

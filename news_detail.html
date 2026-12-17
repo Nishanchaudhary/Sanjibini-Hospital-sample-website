@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Signs You Should Not Ignore: When to See a Doctor | Dhangadhi Sanjeevani Hospital</title>
+    <meta name="description" content="Read the full article: 5 Signs You Should Not Ignore: When to See a Doctor - Dhangadhi Sanjeevani Hospital Pvt. Ltd.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <!-- CKEditor 5 CDN -->
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/41.4.2/ckeditor5.css">
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/ckeditor5.umd.js"></script>
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== ARTICLE HERO ========== */
+        .article-hero {
+            position: relative;
+            padding: 60px 0 80px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.10) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .article-hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .article-hero .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .article-hero .breadcrumb a { color: var(--primary-blue); }
+        .article-hero .breadcrumb i { margin: 0 7px; font-size: 0.65rem; opacity: 0.6; }
+
+        .article-category-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(43,138,62,0.12);
+            color: var(--primary-green);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .article-category-badge i { font-size: 0.72rem; }
+
+        .article-hero h1 {
+            font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--dark-blue);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .article-meta span {
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .article-meta i { color: var(--primary-blue); }
+
+        .share-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .share-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-right: 4px;
+        }
+        .share-btn {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #fff;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .share-btn:hover { transform: translateY(-3px) scale(1.06); }
+        .share-btn.fb { background: #1877f2; }
+        .share-btn.tw { background: #1da1f2; }
+        .share-btn.li { background: #0a66c2; }
+        .share-btn.wa { background: #25d366; }
+        .share-btn.tg { background: #0088cc; }
+        .share-btn.copy { background: var(--primary-green); }
+        .share-btn.copy.copied { background: var(--primary-blue); }
+
+        .article-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 3.2;
+            background: #eef6fc;
+        }
+        .article-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        .article-hero-image:hover img { transform: scale(1.05); }
+
+        /* ========== ARTICLE BODY SECTION ========== */
+        .article-body-section { background: var(--white); padding: 60px 0; }
+        .article-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            align-items: start;
+        }
+        .article-content {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 38px;
+            box-shadow: var(--shadow);
+        }
+        .article-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        .article-content h4 {
+            font-size: 1.15rem;
+            color: var(--dark-blue);
+            font-weight: 700;
+            margin: 24px 0 10px;
+            padding-left: 14px;
+            border-left: 4px solid var(--primary-green);
+        }
+        .article-content ul {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+        .article-content ul li {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 6px;
+            list-style: disc;
+        }
+        .article-content strong { color: var(--dark-blue); }
+
+        /* ========== COMMENTS SECTION ========== */
+        .comments-section {
+            background: var(--light-bg);
+            padding: 70px 0;
+        }
+        .comments-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .comment-form-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .comment-form-card h3 {
+            font-size: 1.22rem;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .comment-form-card h3 i { color: var(--primary-red); }
+        .comment-form-card p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .comment-field { margin-bottom: 16px; }
+        .comment-field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .comment-field input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #dce3ea;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            background: #fafbfc;
+            transition: var(--transition);
+        }
+        .comment-field input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(27,90,158,0.1);
+        }
+
+        .editor-wrapper {
+            border-radius: 10px;
+            border: 1.5px solid #dce3ea;
+            background: #fff;
+        }
+        .editor-wrapper:focus-within {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(27,90,158,0.1);
+        }
+        #commentTextarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            resize: vertical;
+            background: #fff;
+            display: block;
+            box-sizing: border-box;
+        }
+        #commentTextarea:focus { outline: none; }
+
+        .ck-editor { width: 100% !important; }
+        .ck-editor__main > .ck-editor__editable {
+            min-height: 140px !important;
+            max-height: 260px;
+            overflow-y: auto;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 0.9rem !important;
+            border: none !important;
+            border-radius: 0 0 10px 10px !important;
+            padding: 12px 16px !important;
+            box-shadow: none !important;
+            background: #fff !important;
+        }
+        .ck-toolbar {
+            border: none !important;
+            border-bottom: 1px solid #eef2f7 !important;
+            background: #fafbfc !important;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 6px 10px !important;
+        }
+        .ck-content p { margin-bottom: 6px; }
+
+        .btn-submit-comment {
+            margin-top: 18px;
+            background: linear-gradient(135deg, var(--primary-green), #1e6b2e);
+            color: #fff;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            box-shadow: 0 8px 18px rgba(43,138,62,0.28);
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .btn-submit-comment:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(43,138,62,0.4);
+        }
+
+        .comments-list-wrapper {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .comments-list-wrapper h3 {
+            font-size: 1.22rem;
+            color: var(--dark-blue);
+            margin-bottom: 18px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .comments-count {
+            font-size: 0.78rem;
+            background: rgba(27,90,158,0.1);
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .comment-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .comment-item:last-child { border-bottom: none; }
+        .comment-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .comment-meta strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--dark-blue);
+        }
+        .comment-meta small {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }
+        .comment-body {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.75;
+            padding-left: 54px;
+        }
+        .comment-body p { margin-bottom: 6px; }
+
+        .comments-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #eef2f7;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+            background: var(--white);
+            color: var(--dark-blue);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        .page-btn.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #fff;
+        }
+        .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .comments-pagination.hidden { display: none; }
+
+        /* ========== SIDEBAR ========== */
+        .article-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .sidebar-card h4 {
+            font-size: 1.02rem;
+            color: var(--dark-blue);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(27,90,158,0.1);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .sidebar-card h4 i { color: var(--primary-red); font-size: 0.9rem; }
+
+        .recent-item {
+            display: flex; gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eef2f7;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+        .recent-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .recent-item:hover { transform: translateX(4px); }
+        .recent-item img {
+            width: 68px; height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .recent-item-info h5 {
+            font-size: 0.82rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 3px;
+        }
+        .recent-item-info small {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .sidebar-tip {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: #fff;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .sidebar-tip::after {
+            content: "";
+            position: absolute; bottom: -40px; right: -40px;
+            width: 140px; height: 140px;
+            background: rgba(43,138,62,0.35);
+            border-radius: 50%;
+        }
+        .sidebar-tip i { font-size: 1.8rem; color: #ffd166; margin-bottom: 12px; display: block; }
+        .sidebar-tip h4 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+        .sidebar-tip p { font-size: 0.84rem; opacity: 0.9; line-height: 1.65; margin-bottom: 14px; }
+        .sidebar-tip a {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative; z-index: 2;
+        }
+        .sidebar-tip a:hover { background: #fff; color: var(--primary-red); }
+
+        /* ========== RELATED ARTICLES (MOVED BELOW COMMENTS) ========== */
+        .related-section { background: var(--light-bg); padding: 70px 0; }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .related-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .related-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+        .related-card img {
+            width: 100%; height: 170px; object-fit: cover;
+        }
+        .related-card-body { padding: 18px; }
+        .related-card-body small {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .related-card-body h4 {
+            font-size: 0.96rem;
+            color: var(--dark-blue);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .related-card-body p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== FOOTER BOTTOM ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .article-layout { grid-template-columns: 1fr; }
+            .article-sidebar { position: static; }
+            .comments-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .article-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .article-hero-image { max-width: 520px; margin: 0 auto; width: 100%; }
+            .related-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .article-content { padding: 26px 22px; }
+            .comment-form-card, .comments-list-wrapper { padding: 24px 20px; }
+            .comment-body { padding-left: 0; }
+            .related-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .article-hero h1 { font-size: 1.7rem; }
+            .share-btn { width: 36px; height: 36px; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html" class="active">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= ARTICLE HERO ================= -->
+    <section class="article-hero">
+        <div class="container">
+            <div class="article-hero-grid">
+                <div class="article-hero-text">
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a><i class="fas fa-chevron-right"></i>
+                        <a href="news.html">News</a><i class="fas fa-chevron-right"></i>
+                        <span id="breadcrumbTitle">Article</span>
+                    </div>
+                    <span class="article-category-badge" id="articleCategory">
+                        <i class="fas fa-heartbeat"></i> Health Tips
+                    </span>
+                    <h1 id="articleTitle">5 Signs You Should Not Ignore: When to See a Doctor</h1>
+                    <div class="article-meta">
+                        <span><i class="fas fa-calendar-alt"></i> <span id="articleDate">Dec 10, 2024</span></span>
+                        <span><i class="fas fa-user-md"></i> <span id="articleAuthor">Dr. Sharma</span></span>
+                        <span><i class="fas fa-clock"></i> <span id="articleReadTime">5 min read</span></span>
+                    </div>
+                    <div class="share-bar">
+                        <span class="share-label"><i class="fas fa-share-alt"></i> Share:</span>
+                        <a class="share-btn fb" id="shareFb" target="_blank" rel="noopener" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a class="share-btn tw" id="shareTw" target="_blank" rel="noopener" title="Share on Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                        <a class="share-btn li" id="shareLi" target="_blank" rel="noopener" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener" title="Share on Telegram"><i class="fab fa-telegram"></i></a>
+                        <button class="share-btn copy" id="shareCopy" title="Copy Link"><i class="fas fa-link"></i></button>
+                    </div>
+                </div>
+
+                <div class="article-hero-visual">
+                    <div class="article-hero-image">
+                        <img id="articleImage" src="" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ARTICLE BODY + SIDEBAR ================= -->
+    <section class="article-body-section">
+        <div class="container">
+            <div class="article-layout">
+                <article class="article-content" id="articleContent"></article>
+
+                <aside class="article-sidebar">
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-clock"></i> Recent News</h4>
+                        <div id="recentNewsList"></div>
+                    </div>
+                    <div class="sidebar-tip">
+                        <i class="fas fa-ambulance"></i>
+                        <h4>24/7 Emergency Care</h4>
+                        <p>Our emergency department is always ready to provide immediate medical assistance.</p>
+                        <a href="tel:+977091XXXXXX"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMMENTS SECTION ================= -->
+    <section class="comments-section" id="comments">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Comments</span>
+                <h2>Leave a <span>Comment</span></h2>
+                <p>Share your thoughts or questions about this article.</p>
+            </div>
+
+            <div class="comments-layout">
+                <!-- LEFT: FORM -->
+                <div class="comment-form-card">
+                    <h3><i class="fas fa-comment-dots"></i> Write a Comment</h3>
+                    <p class="subtitle">Fill in your details and write your comment below.</p>
+
+                    <form id="commentForm">
+                        <div class="comment-field">
+                            <label for="commentName">Your Name *</label>
+                            <input type="text" id="commentName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="comment-field">
+                            <label for="commentEmail">Your Gmail *</label>
+                            <input type="email" id="commentEmail" placeholder="yourname@gmail.com" required>
+                        </div>
+
+                        <div class="comment-field">
+                            <label for="commentTextarea">Your Comment *</label>
+                            <div class="editor-wrapper">
+                                <div id="commentEditor"></div>
+                                <textarea id="commentTextarea" placeholder="Write your comment here..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit-comment">
+                            <i class="fas fa-paper-plane"></i> Post Comment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT: COMMENTS LIST WITH PAGINATION -->
+                <div class="comments-list-wrapper">
+                    <h3>
+                        <span><i class="fas fa-comments"></i> Comments</span>
+                        <span class="comments-count" id="commentsCount">0 Comments</span>
+                    </h3>
+                    <div id="commentsList"></div>
+                    <div class="comments-pagination" id="commentsPagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RELATED ARTICLES (NOW BELOW COMMENTS) ================= -->
+    <section class="related-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Related Articles</span>
+                <h2>More <span>Health News</span></h2>
+                <p>Explore more health tips, hospital updates, and awareness articles.</p>
+            </div>
+            <div class="related-grid" id="relatedGrid"></div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Medical Assistance?</h2>
+                    <p>Book an appointment with our specialists today.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="appointment.html" class="btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        const newsData = {
+            'doctor-signs': {
+                category: 'Health Tips',
+                categoryIcon: 'fa-heartbeat',
+                title: '5 Signs You Should Not Ignore: When to See a Doctor',
+                date: 'Dec 10, 2024',
+                author: 'Dr. Sharma',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Many serious health conditions begin with subtle signs that are easy to ignore. Recognizing these early warning signals and seeking medical advice promptly can make a significant difference in treatment outcomes.</p>
+                    <h4>1. Persistent Chest Pain or Shortness of Breath</h4>
+                    <p>Chest discomfort, especially if accompanied by shortness of breath or radiating pain to the arm, jaw, or back, should never be ignored. It may indicate a heart problem requiring urgent care.</p>
+                    <h4>2. Unexplained Weight Loss</h4>
+                    <p>Losing weight without trying over a few weeks or months can be a sign of underlying conditions such as thyroid disorders, diabetes, or other serious illnesses.</p>
+                    <h4>3. Persistent Fever or Night Sweats</h4>
+                    <p>Fever lasting more than a few days, or recurring night sweats, may point to infections or other conditions that need medical evaluation.</p>
+                    <h4>4. Sudden Severe Headache</h4>
+                    <p>A sudden, severe headache unlike any you've had before requires immediate medical attention.</p>
+                    <h4>5. Changes in Bowel or Urinary Habits</h4>
+                    <p>Persistent changes in digestion, urination, or unexplained blood in stool/urine should be evaluated by a doctor.</p>
+                    <p><strong>When in doubt, get checked.</strong> If you notice any of these signs, don't wait — consult our doctors at Dhangadhi Sanjeevani Hospital for a proper checkup.</p>
+                `
+            },
+            'winter-health': {
+                category: 'Nutrition',
+                categoryIcon: 'fa-apple-alt',
+                title: 'Winter Health: How to Protect Your Family This Season',
+                date: 'Dec 05, 2024',
+                author: 'Dr. Bista',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Winter brings cold weather and an increased risk of seasonal illnesses like flu, colds, and respiratory infections. With a few simple precautions, you can protect your family and stay healthy.</p>
+                    <h4>Keep Warm and Hydrated</h4>
+                    <p>Wear warm clothing, especially when going outside, and drink plenty of warm fluids. Staying hydrated helps your body fight off infections.</p>
+                    <h4>Boost Immunity with Good Nutrition</h4>
+                    <p>Include seasonal fruits, vegetables, and foods rich in vitamin C and zinc. A balanced diet strengthens your immune system.</p>
+                    <h4>Practice Good Hygiene</h4>
+                    <p>Wash hands regularly, avoid touching your face, and cover your mouth when coughing or sneezing.</p>
+                    <h4>Get Your Flu Vaccine</h4>
+                    <p>Annual flu vaccination is recommended for children, elderly, and people with chronic conditions.</p>
+                    <h4>Stay Active</h4>
+                    <p>Regular moderate exercise, even indoors, keeps your body strong and improves mood during winter.</p>
+                `
+            },
+            'heart-health': {
+                category: 'Heart Health',
+                categoryIcon: 'fa-heart',
+                title: 'Keeping Your Heart Healthy: A Guide for All Ages',
+                date: 'Nov 28, 2024',
+                author: 'Dr. Thapa',
+                readTime: '6 min read',
+                image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Heart disease is one of the leading causes of death worldwide, but it is largely preventable. Small, consistent lifestyle changes can make a big difference to your heart health at any age.</p>
+                    <h4>Eat a Heart-Healthy Diet</h4>
+                    <p>Reduce salt, sugar, and saturated fat. Increase fruits, vegetables, whole grains, and healthy fats like nuts and olive oil.</p>
+                    <h4>Exercise Regularly</h4>
+                    <p>Aim for at least 30 minutes of moderate exercise most days of the week — brisk walking, cycling, or swimming are excellent choices.</p>
+                    <h4>Maintain a Healthy Weight</h4>
+                    <p>Excess weight increases strain on your heart. Balanced diet and regular activity help maintain a healthy weight.</p>
+                    <h4>Don't Smoke</h4>
+                    <p>Smoking damages blood vessels and increases heart disease risk. Quitting smoking is one of the best things you can do for your heart.</p>
+                    <h4>Regular Health Checkups</h4>
+                    <p>Get your blood pressure, cholesterol, and blood sugar checked regularly to catch problems early.</p>
+                `
+            },
+            'new-lab-equipment': {
+                category: 'Hospital News',
+                categoryIcon: 'fa-hospital',
+                title: 'New Modern Laboratory Equipment Installed at Our Hospital',
+                date: 'Nov 20, 2024',
+                author: 'Hospital Admin',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. is pleased to announce the installation of new modern laboratory equipment. This upgrade will significantly improve the speed and accuracy of diagnostic reports.</p>
+                    <h4>What's New?</h4>
+                    <ul>
+                        <li>Fully automated hematology analyzers</li>
+                        <li>Advanced biochemistry analyzers</li>
+                        <li>Modern microbiology testing equipment</li>
+                        <li>Faster sample processing system</li>
+                    </ul>
+                    <h4>Benefits for Patients</h4>
+                    <p>Most routine test reports will now be available the same day, and the accuracy of results has been significantly improved. Our qualified lab technicians are trained to operate the new equipment with precision.</p>
+                    <p>We remain committed to providing reliable and affordable diagnostic services to our community.</p>
+                `
+            },
+            'free-health-camp': {
+                category: 'Events',
+                categoryIcon: 'fa-calendar-check',
+                title: 'Free Health Camp for Kailali Residents This Month',
+                date: 'Nov 15, 2024',
+                author: 'Hospital Admin',
+                readTime: '3 min read',
+                image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. is organizing a free health camp for the residents of Kailali district. This is part of our ongoing community health initiative.</p>
+                    <h4>Services Available at Camp</h4>
+                    <ul>
+                        <li>Free blood pressure checkup</li>
+                        <li>Free blood sugar test</li>
+                        <li>Free doctor consultation</li>
+                        <li>Health awareness and counseling</li>
+                    </ul>
+                    <h4>Date & Location</h4>
+                    <p>The camp will be held at our hospital premises. Please contact us at +977-091-XXXXXX for exact timings and registration details.</p>
+                    <p>Bring your ID card and any previous medical reports for better consultation.</p>
+                `
+            },
+            'world-diabetes-day': {
+                category: 'Awareness',
+                categoryIcon: 'fa-bullhorn',
+                title: 'World Diabetes Day: Raising Awareness About Diabetes',
+                date: 'Nov 14, 2024',
+                author: 'Dr. Sharma',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>World Diabetes Day is observed every year on November 14 to raise awareness about diabetes and its impact on individuals and families. Diabetes is a chronic condition that affects millions of people worldwide.</p>
+                    <h4>Types of Diabetes</h4>
+                    <ul>
+                        <li><strong>Type 1:</strong> Usually diagnosed in childhood or young adulthood</li>
+                        <li><strong>Type 2:</strong> Most common, linked to lifestyle and genetics</li>
+                        <li><strong>Gestational:</strong> Occurs during pregnancy</li>
+                    </ul>
+                    <h4>Managing Diabetes</h4>
+                    <p>With proper management, people with diabetes can live healthy and full lives. Key steps include:</p>
+                    <ul>
+                        <li>Regular blood sugar monitoring</li>
+                        <li>Healthy balanced diet</li>
+                        <li>Regular physical activity</li>
+                        <li>Taking prescribed medicines on time</li>
+                        <li>Regular doctor checkups</li>
+                    </ul>
+                    <p>Visit Dhangadhi Sanjeevani Hospital for diabetes screening, counseling, and treatment.</p>
+                `
+            },
+            '50k-patients': {
+                category: 'Achievements',
+                categoryIcon: 'fa-trophy',
+                title: '50,000+ Patients Milestone Achieved with 98% Satisfaction',
+                date: 'Nov 01, 2024',
+                author: 'Hospital Admin',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. has reached a significant milestone — treating over 50,000 patients since our establishment. This achievement reflects the trust and confidence that our community has placed in us.</p>
+                    <h4>Our Journey</h4>
+                    <p>From our humble beginnings to becoming a leading healthcare institution in Kailali district, we have always prioritized patient care, affordable treatment, and medical excellence.</p>
+                    <h4>What Made This Possible</h4>
+                    <ul>
+                        <li>Dedicated team of 45+ doctors and medical staff</li>
+                        <li>Modern medical equipment and facilities</li>
+                        <li>24/7 emergency services</li>
+                        <li>Compassionate, patient-centered care</li>
+                    </ul>
+                    <p>We thank our patients, staff, and community for their continued trust and support. We will continue to improve and serve you better.</p>
+                `
+            },
+            'specialist-opd': {
+                category: 'Hospital News',
+                categoryIcon: 'fa-hospital',
+                title: 'New Specialist OPD Services Now Available',
+                date: 'Oct 25, 2024',
+                author: 'Hospital Admin',
+                readTime: '3 min read',
+                image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Dhangadhi Sanjeevani Hospital Pvt. Ltd. has expanded its outpatient department (OPD) with new specialist doctors to serve our patients better.</p>
+                    <h4>New Specialist Services</h4>
+                    <ul>
+                        <li><strong>Dermatology:</strong> Skin, hair, and nail treatments</li>
+                        <li><strong>ENT:</strong> Ear, nose, and throat conditions</li>
+                        <li><strong>Orthopedics:</strong> Bone, joint, and muscle care</li>
+                    </ul>
+                    <h4>Booking Information</h4>
+                    <p>Book an appointment by calling us at +977-091-XXXXXX or through our website. OPD hours are Sunday to Friday, 8:00 AM to 6:00 PM.</p>
+                `
+            },
+            'maternal-health': {
+                category: 'Awareness',
+                categoryIcon: 'fa-baby',
+                title: 'Maternal Health: Importance of Regular Prenatal Checkups',
+                date: 'Oct 15, 2024',
+                author: 'Dr. Sharma',
+                readTime: '5 min read',
+                image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Prenatal care is essential for monitoring the health of both mother and baby throughout pregnancy. Regular checkups help detect and manage any potential complications early.</p>
+                    <h4>Key Prenatal Checkups</h4>
+                    <ul>
+                        <li>Regular blood pressure and weight monitoring</li>
+                        <li>Blood tests for anemia and other conditions</li>
+                        <li>Ultrasound scans at recommended intervals</li>
+                        <li>Gestational diabetes screening</li>
+                        <li>Nutritional counseling</li>
+                    </ul>
+                    <h4>When to Start Prenatal Care</h4>
+                    <p>Ideally, prenatal care should begin as soon as you confirm your pregnancy. Early and regular checkups contribute significantly to a safe delivery and healthy baby.</p>
+                    <p>Visit our maternity department for complete prenatal care with our experienced gynecologists.</p>
+                `
+            },
+            'better-sleep': {
+                category: 'Health Tips',
+                categoryIcon: 'fa-bed',
+                title: 'Tips for Better Sleep: How to Improve Your Sleep Quality',
+                date: 'Oct 05, 2024',
+                author: 'Dr. Joshi',
+                readTime: '4 min read',
+                image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                content: `
+                    <p>Quality sleep is essential for both physical recovery and mental well-being. Many people struggle with sleep issues, but simple lifestyle adjustments can improve sleep quality significantly.</p>
+                    <h4>Tips for Better Sleep</h4>
+                    <ul>
+                        <li>Follow a consistent sleep schedule — go to bed and wake up at the same time daily</li>
+                        <li>Create a relaxing bedtime routine</li>
+                        <li>Avoid screens at least 1 hour before sleep</li>
+                        <li>Keep your bedroom cool, dark, and quiet</li>
+                        <li>Avoid caffeine and heavy meals close to bedtime</li>
+                        <li>Exercise regularly but not right before sleep</li>
+                        <li>Manage stress with meditation or deep breathing</li>
+                    </ul>
+                    <h4>When to Seek Help</h4>
+                    <p>If you have chronic insomnia, loud snoring, or excessive daytime sleepiness, consult a doctor to rule out sleep disorders.</p>
+                `
+            }
+        };
+
+        function renderArticle(key) {
+            const data = newsData[key] || newsData['doctor-signs'];
+
+            document.title = data.title + ' | Dhangadhi Sanjeevani Hospital Pvt. Ltd.';
+            document.getElementById('breadcrumbTitle').textContent = data.title;
+            document.getElementById('articleCategory').innerHTML = `<i class="fas ${data.categoryIcon}"></i> ${data.category}`;
+            document.getElementById('articleTitle').textContent = data.title;
+            document.getElementById('articleDate').textContent = data.date;
+            document.getElementById('articleAuthor').textContent = data.author;
+            document.getElementById('articleReadTime').textContent = data.readTime;
+            document.getElementById('articleImage').src = data.image;
+            document.getElementById('articleImage').alt = data.title;
+            document.getElementById('articleContent').innerHTML = data.content;
+
+            updateShareLinks(data.title);
+        }
+
+        function updateShareLinks(title) {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(title + ' | Dhangadhi Sanjeevani Hospital Pvt. Ltd.');
+            document.getElementById('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            document.getElementById('shareTw').href = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+            document.getElementById('shareLi').href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+            document.getElementById('shareWa').href = `https://wa.me/?text=${text}%20${url}`;
+            document.getElementById('shareTg').href = `https://t.me/share/url?url=${url}&text=${text}`;
+        }
+
+        document.getElementById('shareCopy').addEventListener('click', function () {
+            const btn = this;
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<i class="fas fa-link"></i>';
+                }, 1800);
+            }).catch(() => alert('Unable to copy link.'));
+        });
+
+        function renderRecentNews() {
+            const list = document.getElementById('recentNewsList');
+            const keys = Object.keys(newsData).slice(0, 4);
+            list.innerHTML = keys.map(k => {
+                const item = newsData[k];
+                return `
+                    <a href="news_detail.html#${k}" class="recent-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="recent-item-info">
+                            <h5>${item.title}</h5>
+                            <small><i class="fas fa-calendar"></i> ${item.date}</small>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderRelated(currentKey) {
+            const grid = document.getElementById('relatedGrid');
+            const keys = Object.keys(newsData).filter(k => k !== currentKey).slice(0, 3);
+            grid.innerHTML = keys.map(k => {
+                const item = newsData[k];
+                return `
+                    <a href="news_detail.html#${k}" class="related-card">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="related-card-body">
+                            <small>${item.category}</small>
+                            <h4>${item.title}</h4>
+                            <p>${item.author} · ${item.date}</p>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        /* ========== COMMENTS ========== */
+        const commentEditorMount = document.getElementById('commentEditor');
+        const commentFallbackTextarea = document.getElementById('commentTextarea');
+        let commentEditorInstance = null;
+
+        function mountCommentEditor() {
+            if (typeof CKEDITOR === 'undefined') {
+                commentEditorMount.style.display = 'none';
+                commentFallbackTextarea.style.display = 'block';
+                return;
+            }
+            const { ClassicEditor, Essentials, Bold, Italic, Underline, Link, List, Paragraph } = CKEDITOR;
+            ClassicEditor
+                .create(commentEditorMount, {
+                    plugins: [Essentials, Bold, Italic, Underline, Link, List, Paragraph],
+                    toolbar: ['bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'link', '|', 'undo', 'redo'],
+                    placeholder: 'Write your comment here...'
+                })
+                .then(editor => {
+                    commentEditorInstance = editor;
+                    commentFallbackTextarea.style.display = 'none';
+                })
+                .catch(err => {
+                    console.error(err);
+                    commentEditorMount.style.display = 'none';
+                    commentFallbackTextarea.style.display = 'block';
+                });
+        }
+        window.addEventListener('load', () => setTimeout(mountCommentEditor, 200));
+
+        let allComments = [
+            { name: 'Ramesh Adhikari', date: '2 days ago', body: '<p>Very informative article! I didn\'t realize how important these early signs are.</p>' },
+            { name: 'Sunita Chaudhary', date: '1 week ago', body: '<p>Thank you Dr. Sharma for explaining clearly. I will share this with my family.</p>' },
+            { name: 'Bikash Thapa', date: '2 weeks ago', body: '<p>Great tips. Regular checkups really make a difference.</p>' },
+            { name: 'Mohan Chaudhary', date: '3 weeks ago', body: '<p>Good article. Very helpful for awareness.</p>' },
+            { name: 'Puja Bohara', date: '1 month ago', body: '<p>Thanks for sharing this useful information.</p>' }
+        ];
+
+        const COMMENTS_PER_PAGE = 3;
+        let currentCommentPage = 1;
+        const commentsList = document.getElementById('commentsList');
+        const commentsCount = document.getElementById('commentsCount');
+        const commentsPagination = document.getElementById('commentsPagination');
+
+        function getInitials(name) {
+            return name.trim().split(' ').slice(0, 2).map(n => n[0].toUpperCase()).join('');
+        }
+
+        function renderComments() {
+            const total = allComments.length;
+            const totalPages = Math.max(1, Math.ceil(total / COMMENTS_PER_PAGE));
+            if (currentCommentPage > totalPages) currentCommentPage = totalPages;
+
+            const start = (currentCommentPage - 1) * COMMENTS_PER_PAGE;
+            const pageItems = allComments.slice(start, start + COMMENTS_PER_PAGE);
+
+            commentsList.innerHTML = pageItems.map(c => `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-avatar">${getInitials(c.name)}</div>
+                        <div class="comment-meta">
+                            <strong>${c.name}</strong>
+                            <small>${c.date}</small>
+                        </div>
+                    </div>
+                    <div class="comment-body">${c.body}</div>
+                </div>
+            `).join('');
+
+            commentsCount.textContent = total + ' Comments';
+            renderCommentsPagination(totalPages);
+        }
+
+        function renderCommentsPagination(totalPages) {
+            if (totalPages <= 1) {
+                commentsPagination.innerHTML = '';
+                commentsPagination.classList.add('hidden');
+                return;
+            }
+            commentsPagination.classList.remove('hidden');
+
+            let html = '';
+            html += `<button class="page-btn" id="commentsPrevBtn" ${currentCommentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentCommentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+            }
+            html += `<button class="page-btn" id="commentsNextBtn" ${currentCommentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+
+            commentsPagination.innerHTML = html;
+
+            commentsPagination.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCommentPage = parseInt(btn.dataset.page, 10);
+                    renderComments();
+                    document.getElementById('comments').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+            const prev = document.getElementById('commentsPrevBtn');
+            const next = document.getElementById('commentsNextBtn');
+            if (prev) prev.addEventListener('click', () => {
+                if (currentCommentPage > 1) {
+                    currentCommentPage--;
+                    renderComments();
+                    document.getElementById('comments').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            if (next) next.addEventListener('click', () => {
+                if (currentCommentPage < totalPages) {
+                    currentCommentPage++;
+                    renderComments();
+                    document.getElementById('comments').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+
+        document.getElementById('commentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('commentName').value.trim();
+            const email = document.getElementById('commentEmail').value.trim();
+
+            let commentHTML = '';
+            if (commentEditorInstance) {
+                commentHTML = commentEditorInstance.getData().trim();
+            } else {
+                const plain = commentFallbackTextarea.value.trim();
+                commentHTML = plain ? `<p>${plain.replace(/\n/g, '<br>')}</p>` : '';
+            }
+
+            if (!name || !email || !commentHTML) {
+                alert('Please fill in your name, Gmail, and comment before submitting.');
+                return;
+            }
+
+            allComments.unshift({ name: name, date: 'Just now', body: commentHTML });
+            currentCommentPage = 1;
+            renderComments();
+
+            this.reset();
+            if (commentEditorInstance) {
+                commentEditorInstance.setData('');
+            } else {
+                commentFallbackTextarea.value = '';
+            }
+            alert('Thank you! Your comment has been posted.');
+        });
+
+        function initPage() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            const key = newsData[hash] ? hash : 'doctor-signs';
+            renderArticle(key);
+            renderRecentNews();
+            renderRelated(key);
+            renderComments();
+        }
+
+        window.addEventListener('hashchange', initPage);
+        window.addEventListener('DOMContentLoaded', initPage);
+
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: ""; position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== NEW HERO SECTION (LIKE INDEX PAGE) ========== */
+        .page-hero {
+            background: linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            padding: 64px 0 72px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: "";
+            position: absolute; top: -80px; right: -80px;
+            width: 320px; height: 320px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            opacity: 0.08; border-radius: 50%;
+            filter: blur(8px); z-index: 0;
+        }
+        .page-hero .container { position: relative; z-index: 2; }
+        .page-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 54px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12);
+            color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .hero-badge i { color: var(--primary-red); }
+        .page-hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--dark-blue);
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
+        }
+        .page-hero h1 span {
+            color: var(--primary-red);
+            position: relative;
+            display: inline-block;
+        }
+        .page-hero h1 span::after {
+            content: "";
+            position: absolute;
+            bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: rgba(43,138,62,0.25);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .page-hero p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 540px;
+            line-height: 1.8;
+        }
+        .page-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .page-hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(27, 90, 158, 0.2);
+        }
+        .page-hero-trust .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-hero-trust .trust-item i {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(27,90,158,0.12), rgba(43,138,62,0.12));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.05rem;
+        }
+        .page-hero-trust .trust-item strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            line-height: 1.2;
+        }
+        .page-hero-trust .trust-item span {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .page-hero-visual {
+            position: relative;
+        }
+        .page-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.18);
+            aspect-ratio: 4 / 3.6;
+            background: #eef6fc;
+        }
+        .page-hero-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+        .page-hero-image:hover img { transform: scale(1.06); }
+        .page-hero-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 46, 89, 0.45) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .hero-overlay-card {
+            position: absolute;
+            bottom: 20px; left: 20px; right: 20px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 16px 18px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .hero-overlay-card .stat strong {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.1;
+        }
+        .hero-overlay-card .stat span {
+            display: block;
+            font-size: 0.66rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .hero-overlay-card .stat { position: relative; }
+        .hero-overlay-card .stat + .stat::before {
+            content: "";
+            position: absolute;
+            left: -5px; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* ========== APPOINTMENT PAGE SPECIFIC ========== */
+        .appointment .appointment-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .appointment-form {
+            background: var(--white);
+            padding: 42px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .appointment-form h3 {
+            font-size: 1.55rem;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .appointment-form > p.form-sub {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 26px;
+            line-height: 1.6;
+        }
+        .appointment-form .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 22px;
+        }
+        .appointment-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .appointment-form .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .appointment-form .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            letter-spacing: 0.2px;
+        }
+        .appointment-form .form-group label .req {
+            color: var(--primary-red);
+            margin-left: 2px;
+        }
+        .appointment-form .form-group input,
+        .appointment-form .form-group select,
+        .appointment-form .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #e3e9f0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background: #fbfdff;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            outline: none;
+        }
+        .appointment-form .form-group input:focus,
+        .appointment-form .form-group select:focus,
+        .appointment-form .form-group textarea:focus {
+            border-color: var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(27, 90, 158, 0.10);
+        }
+        .appointment-form .form-group input::placeholder,
+        .appointment-form .form-group textarea::placeholder {
+            color: #9aa7b5;
+        }
+        .appointment-form .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231b5a9e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 42px;
+        }
+
+        /* Specialty display box */
+        .specialty-box {
+            display: none;
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(27, 90, 158, 0.07), rgba(43, 138, 62, 0.07));
+            border: 1px solid rgba(27, 90, 158, 0.18);
+            border-radius: 12px;
+            padding: 14px 18px;
+            align-items: center;
+            gap: 12px;
+        }
+        .specialty-box.visible {
+            display: flex;
+        }
+        .specialty-box .sp-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 10px;
+            background: var(--primary-blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+        .specialty-box .sp-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .specialty-box .sp-text small {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--primary-blue);
+        }
+        .specialty-box .sp-text strong {
+            font-size: 0.92rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .appointment-form .btn-submit {
+            margin-top: 26px;
+            width: 100%;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-blue), #2b8a3e);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 22px rgba(27, 90, 158, 0.22);
+        }
+        .appointment-form .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(27, 90, 158, 0.30);
+        }
+        .appointment-form .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .page-hero-grid { grid-template-columns: 1fr; gap: 44px; text-align: center; }
+            .page-hero p { margin-left: auto; margin-right: auto; }
+            .page-hero-buttons, .page-hero-trust { justify-content: center; }
+            .page-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+            .page-hero { padding: 54px 0 64px; }
+        }
+        @media (max-width: 640px) {
+            .appointment-form { padding: 28px 20px; }
+            .appointment-form .form-grid { grid-template-columns: 1fr; gap: 15px; }
+            .page-hero h1 { font-size: 1.85rem; }
+            .page-hero p { font-size: 0.88rem; }
+            .page-hero-trust { gap: 16px; }
+            .page-hero-trust .trust-item i { width: 36px; height: 36px; font-size: 0.9rem; }
+            .page-hero-trust .trust-item strong { font-size: 0.92rem; }
+            .hero-overlay-card { padding: 12px; bottom: 12px; left: 12px; right: 12px; gap: 6px; }
+            .hero-overlay-card .stat strong { font-size: 1rem; }
+            .hero-overlay-card .stat span { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img"></a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="services.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="services.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="services.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="services.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="services.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="services.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book active"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= NEW HERO SECTION ================= -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-grid">
+                <div class="page-hero-text">
+                    <div class="hero-badge"><i class="fas fa-calendar-check"></i> Easy &amp; Fast Booking</div>
+                    <h1>Book Your <span>Appointment</span> Online</h1>
+                    <p>Choose your doctor and preferred time — our team will confirm your appointment by phone. Quality healthcare is just a click away.</p>
+                    <div class="page-hero-buttons">
+                        <a href="#appointmentForm" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Now</a>
+                        <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Contact Us</a>
+                    </div>
+                    <div class="page-hero-trust">
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>45+</strong><span>Expert Doctors</span></div></div>
+                        <div class="trust-item"><i class="fas fa-clock"></i><div><strong>24/7</strong><span>Emergency Support</span></div></div>
+                        <div class="trust-item"><i class="fas fa-smile"></i><div><strong>98%</strong><span>Patient Satisfaction</span></div></div>
+                    </div>
+                </div>
+                <div class="page-hero-visual">
+                    <div class="page-hero-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Book Appointment">
+                        <div class="hero-overlay-card">
+                            <div class="stat"><strong>24/7</strong><span>Open Emergency</span></div>
+                            <div class="stat"><strong>10+</strong><span>Years of Service</span></div>
+                            <div class="stat"><strong>50K+</strong><span>Happy Patients</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="appointment section-padding">
+        <div class="container">
+            <div class="appointment-grid">
+                <form class="appointment-form" id="appointmentForm">
+                    <h3>Request an Appointment</h3>
+                    <p class="form-sub">Choose your doctor, then pick a convenient date and time. We'll confirm your appointment by phone.</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name <span class="req">*</span></label>
+                            <input type="text" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number <span class="req">*</span></label>
+                            <input type="tel" placeholder="98XXXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Select Doctor <span class="req">*</span></label>
+                            <select id="doctorSelect" required>
+                                <option value="">Select Doctor</option>
+                                <option value="Dr. Ram Bahadur Thapa" data-department="General Medicine" data-specialty="Chief Medical Officer / Internal Medicine">Dr. Ram Bahadur Thapa (General Medicine)</option>
+                                <option value="Dr. Pooja Karki" data-department="General Medicine" data-specialty="General Medicine">Dr. Pooja Karki (General Medicine)</option>
+                                <option value="Dr. Sita Sharma" data-department="Gynecology & Obstetrics" data-specialty="Gynecologist / Obstetrics & Gynecology">Dr. Sita Sharma (Gynecology & Obstetrics)</option>
+                                <option value="Dr. Krishna Joshi" data-department="Pediatrics" data-specialty="Pediatrician">Dr. Krishna Joshi (Pediatrics)</option>
+                                <option value="Dr. Nirmala Chaudhary" data-department="Dental Care" data-specialty="Dental Surgeon">Dr. Nirmala Chaudhary (Dental Care)</option>
+                                <option value="Dr. Anjali Bista" data-department="Dermatology" data-specialty="Dermatologist">Dr. Anjali Bista (Dermatology)</option>
+                                <option value="Dr. Suresh Adhikari" data-department="Orthopedics" data-specialty="Orthopedic Surgeon">Dr. Suresh Adhikari (Orthopedics)</option>
+                            </select>
+                        </div>
+                        <div class="specialty-box" id="specialtyBox">
+                            <div class="sp-icon"><i class="fas fa-user-md"></i></div>
+                            <div class="sp-text">
+                                <small>Department &amp; Specialty</small>
+                                <strong id="specialtyText">—</strong>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date <span class="req">*</span></label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <select>
+                                <option>Morning (8 AM – 12 PM)</option>
+                                <option>Afternoon (12 PM – 4 PM)</option>
+                                <option>Evening (4 PM – 6 PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Message / Symptoms</label>
+                            <textarea rows="3" placeholder="Briefly describe your concern..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo"><img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo"></a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html#emergency">Emergency Care</a></li>
+                        <li><a href="services.html#maternity">Maternity Care</a></li>
+                        <li><a href="services.html#pediatrics">Pediatrics</a></li>
+                        <li><a href="services.html#laboratory">Laboratory</a></li>
+                        <li><a href="services.html#radiology">Radiology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+    <script src="assets/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const doctorSelect = document.getElementById('doctorSelect');
+            const specialtyBox = document.getElementById('specialtyBox');
+            const specialtyText = document.getElementById('specialtyText');
+
+            doctorSelect.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                const department = selectedOption ? selectedOption.dataset.department : '';
+                const specialty = selectedOption ? selectedOption.dataset.specialty : '';
+
+                if (department && specialty) {
+                    specialtyText.textContent = department + ' — ' + specialty;
+                    specialtyBox.classList.add('visible');
+                } else {
+                    specialtyBox.classList.remove('visible');
+                    specialtyText.textContent = '—';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

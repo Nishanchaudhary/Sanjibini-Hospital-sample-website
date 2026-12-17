@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Dhangadhi Sanjeevani Hospital Pvt. Ltd.</title>
+    <meta name="description" content="Contact Dhangadhi Sanjeevani Hospital Pvt. Ltd. - Address, phone, email, opening hours, Google Map location, and inquiry form.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #0b2e59 0%, #124a82 50%, #0b2e59 100%);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-bar::after {
+            content: "";
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(43,138,62,0.22), transparent);
+            animation: topbarShine 6s linear infinite;
+            pointer-events: none; z-index: 1;
+        }
+        @keyframes topbarShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .top-bar .container {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; padding-top: 8px; padding-bottom: 8px;
+            position: relative; z-index: 2;
+        }
+        .top-bar-info { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
+        .top-bar-info span {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 4px 12px; border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            white-space: nowrap;
+        }
+        .top-bar-info span:hover {
+            background: rgba(43,138,62,0.25);
+            border-color: rgba(43,138,62,0.5);
+            transform: translateY(-2px);
+        }
+        .top-bar-info span i { color: #ffd166; font-size: 0.85rem; }
+
+        .emergency-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary-red), #a31515);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-weight: 600; padding: 4px 14px 4px 6px; border-radius: 50px;
+        }
+        .emergency-circle {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 2px solid #fff;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.62rem; font-weight: 800; color: #fff;
+            flex-shrink: 0; position: relative;
+        }
+        .emergency-circle::after {
+            content: "";
+            position: absolute; inset: -2px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            animation: ringPulse 1.8s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .top-bar-marquee {
+            flex: 1; min-width: 0; overflow: hidden; height: 26px;
+            display: flex; align-items: center;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .marquee-track {
+            display: inline-flex; align-items: center; gap: 64px; padding-left: 64px;
+            white-space: nowrap; will-change: transform;
+            animation: marqueeMove 32s linear infinite;
+        }
+        .top-bar-marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.95);
+        }
+        .marquee-track span i { color: #ffd166; font-size: 0.76rem; }
+        .marquee-track .sep {
+            width: 5px; height: 5px; background: var(--primary-green);
+            border-radius: 50%; margin-left: 10px; display: inline-block;
+        }
+        @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .top-bar-social { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .top-bar-social a {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 0.88rem;
+        }
+        .top-bar-social a:hover { background: var(--primary-green); transform: translateY(-3px); }
+
+        /* ========== MOBILE DROPDOWN ========== */
+        @media (max-width: 900px) {
+            .nav-links { padding-left: 0 !important; padding-right: 0 !important; }
+            .nav-links > li, .nav-links > li.has-dropdown { width: 100%; margin: 0 !important; padding: 0 !important; }
+            .dropdown-menu {
+                position: static !important; left: auto !important; transform: none !important;
+                width: 100% !important; margin: 0 !important; padding: 12px 16px 18px !important;
+                box-sizing: border-box !important;
+                display: none; grid-template-columns: 1fr !important; gap: 10px !important;
+                background: #f9fbfd !important; border-radius: 0 !important;
+                box-shadow: none !important; border: none !important;
+                opacity: 1 !important; visibility: visible !important;
+            }
+            .has-dropdown.open .dropdown-menu { display: grid !important; }
+            .dropdown-menu::before { display: none !important; }
+            .dropdown-item {
+                display: flex !important; align-items: center !important; justify-content: center !important;
+                text-align: center !important; gap: 12px !important;
+                padding: 14px 16px !important; margin: 0 !important;
+                background: var(--white) !important; border: 1px solid #eef2f7 !important;
+                border-radius: 12px !important; width: 100% !important; box-sizing: border-box !important;
+            }
+            .dropdown-item .dd-icon {
+                width: 42px !important; height: 42px !important; min-width: 42px !important;
+                border-radius: 10px !important; display: flex !important;
+                align-items: center !important; justify-content: center !important;
+            }
+            .dropdown-item > div:last-child {
+                display: flex !important; flex-direction: column !important;
+                align-items: flex-start !important; text-align: left !important;
+                flex: 1 !important; min-width: 0 !important;
+            }
+            .dropdown-item strong { font-size: 0.88rem !important; color: var(--dark-blue) !important; font-weight: 600 !important; }
+            .dropdown-item span { font-size: 0.73rem !important; color: var(--text-muted) !important; }
+        }
+
+        /* ========== TOP BAR RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .top-bar-info span:nth-child(2) { display: none; }
+        }
+        @media (max-width: 900px) {
+            .top-bar { font-size: 0.78rem; }
+            .top-bar .container { gap: 10px; }
+            .top-bar-info { gap: 6px; }
+            .top-bar-info span { padding: 3px 10px; }
+            .top-bar-marquee { height: 22px; }
+            .marquee-track { gap: 44px; padding-left: 44px; animation-duration: 26s; }
+            .marquee-track span { font-size: 0.74rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { flex-direction: column; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .top-bar-info { justify-content: center; width: 100%; }
+            .top-bar-marquee { width: 100%; height: 24px; }
+            .marquee-track { gap: 48px; padding-left: 48px; }
+            .marquee-track span { font-size: 0.76rem; }
+            .top-bar-social { justify-content: center; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+            .top-bar { font-size: 0.72rem; }
+            .top-bar .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+            .top-bar-info { flex-wrap: wrap; gap: 5px; }
+            .top-bar-info span { padding: 3px 9px; font-size: 0.7rem; }
+            .emergency-badge { padding: 3px 10px 3px 4px; }
+            .emergency-circle { width: 18px; height: 18px; font-size: 0.55rem; }
+            .top-bar-marquee { height: 20px; }
+            .marquee-track { gap: 34px; padding-left: 34px; animation-duration: 22s; }
+            .marquee-track span { font-size: 0.68rem; }
+            .top-bar-social { gap: 9px; }
+            .top-bar-social a { width: 26px; height: 26px; font-size: 0.75rem; }
+        }
+
+        /* ========== CONTACT HERO ========== */
+        .contact-hero {
+            position: relative;
+            padding: 80px 0 120px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(43, 138, 62, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(27, 90, 158, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #eef6fc 0%, #f7fbf8 100%);
+            overflow: hidden;
+        }
+        .contact-hero::before {
+            content: "";
+            position: absolute; top: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+            opacity: 0.07; border-radius: 50%;
+            filter: blur(8px); z-index: 0;
+        }
+        .contact-hero .container { position: relative; z-index: 2; }
+        .contact-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .contact-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(43, 138, 62, 0.12); color: var(--primary-green);
+            font-size: 0.82rem; font-weight: 600; padding: 7px 16px;
+            border-radius: 50px; margin-bottom: 20px;
+            border: 1px solid rgba(43, 138, 62, 0.2);
+        }
+        .contact-hero-badge i { color: var(--primary-red); }
+        .contact-hero h1 {
+            font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+            font-weight: 800; line-height: 1.15;
+            color: var(--dark-blue); margin-bottom: 20px;
+        }
+        .contact-hero h1 span {
+            color: var(--primary-red); position: relative; display: inline-block;
+        }
+        .contact-hero h1 span::after {
+            content: "";
+            position: absolute; bottom: 5px; left: 0;
+            width: 100%; height: 8px;
+            background: rgba(43,138,62,0.25);
+            border-radius: 4px; z-index: -1;
+        }
+        .contact-hero p {
+            font-size: 0.98rem; color: var(--text-muted);
+            margin-bottom: 28px; max-width: 540px; line-height: 1.8;
+        }
+        .contact-hero-buttons {
+            display: flex; gap: 14px; flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .contact-hero-trust {
+            display: flex; flex-wrap: wrap; gap: 22px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(27, 90, 158, 0.2);
+        }
+
+        .contact-hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 46, 89, 0.22);
+            aspect-ratio: 4 / 4.2;
+            background: #eef6fc;
+            border: none;
+        }
+        .contact-hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+        .contact-hero-image:hover img { transform: scale(1.06); }
+
+        .contact-overlay-card {
+            position: absolute;
+            bottom: 22px; left: 22px; right: 22px;
+            background: rgba(11, 46, 89, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 18px 20px;
+            color: #fff;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.18);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .contact-overlay-card .stat strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffd166;
+            line-height: 1.1;
+        }
+        .contact-overlay-card .stat span {
+            display: block;
+            font-size: 0.68rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .contact-overlay-card .stat { position: relative; }
+        .contact-overlay-card .stat + .stat::before {
+            content: "";
+            position: absolute;
+            left: -5px; top: 15%; bottom: 15%;
+            width: 1px;
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ========== ATTRACTIVE CONTACT INFO CARDS ========== */
+        .contact-cards-section {
+            background: var(--light-bg);
+            padding: 60px 0 70px;
+        }
+        .contact-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 28px 22px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--primary-blue);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-card:nth-child(2) { border-top-color: var(--primary-green); }
+        .contact-card:nth-child(3) { border-top-color: var(--primary-red); }
+        .contact-card:nth-child(4) { border-top-color: #f59e0b; }
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+        .contact-card-icon {
+            width: 64px; height: 64px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.55rem;
+            color: #fff;
+            margin-bottom: 18px;
+            transition: var(--transition);
+        }
+        .contact-card:nth-child(1) .contact-card-icon {
+            background: linear-gradient(135deg, #1b5a9e, #124a82);
+            box-shadow: 0 10px 22px rgba(27,90,158,0.25);
+        }
+        .contact-card:nth-child(2) .contact-card-icon {
+            background: linear-gradient(135deg, #2b8a3e, #1e6b2e);
+            box-shadow: 0 10px 22px rgba(43,138,62,0.28);
+        }
+        .contact-card:nth-child(3) .contact-card-icon {
+            background: linear-gradient(135deg, #d92626, #a31515);
+            box-shadow: 0 10px 22px rgba(217,38,38,0.28);
+        }
+        .contact-card:nth-child(4) .contact-card-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 10px 22px rgba(245,158,11,0.28);
+        }
+        .contact-card:hover .contact-card-icon { transform: scale(1.08) rotate(-4deg); }
+        .contact-card h4 {
+            font-size: 1rem;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+        .contact-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin: 0;
+        }
+        .contact-card .contact-card-note {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: rgba(27,90,158,0.08);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ========== CONTACT MAIN ========== */
+        .contact-main { background: var(--white); }
+        .appointment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .contact-info-card {
+            background: linear-gradient(160deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 38px;
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+        }
+        .contact-info-card::after {
+            content: "";
+            position: absolute;
+            bottom: -50px; right: -50px;
+            width: 200px; height: 200px;
+            background: rgba(43,138,62,0.28);
+            border-radius: 50%;
+        }
+        .contact-info-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+        .contact-info-card p { font-size: 0.88rem; opacity: 0.9; margin-bottom: 24px; }
+        .contact-list li {
+            display: flex; gap: 14px;
+            margin-bottom: 18px;
+            position: relative; z-index: 2;
+            align-items: flex-start;
+        }
+        .contact-list i {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #ffd166; flex-shrink: 0; font-size: 0.95rem;
+        }
+        .contact-list strong { display: block; font-size: 0.86rem; margin-bottom: 2px; }
+        .contact-list span { font-size: 0.82rem; opacity: 0.88; line-height: 1.5; }
+
+        .appointment-form {
+            background: var(--white);
+            padding: 38px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .appointment-form h3 {
+            font-size: 1.35rem; color: var(--dark-blue);
+            margin-bottom: 22px; display: flex; align-items: center; gap: 10px;
+        }
+        .appointment-form h3 i { color: var(--primary-green); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 4px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            display: block; font-size: 0.82rem; font-weight: 500;
+            margin-bottom: 6px; color: var(--text-dark);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 11px 14px;
+            border: 1.5px solid #dce3ea; border-radius: 8px;
+            font-family: inherit; font-size: 0.88rem;
+            background: #fafbfc; transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(27,90,158,0.1);
+        }
+        .btn-submit {
+            margin-top: 12px;
+            background: linear-gradient(135deg, var(--primary-green), #1e6b2e);
+            color: var(--white); padding: 13px 32px; border: none;
+            border-radius: 50px; font-weight: 600; font-size: 0.92rem;
+            cursor: pointer; display: inline-flex; gap: 8px; align-items: center;
+            box-shadow: 0 8px 18px rgba(43,138,62,0.28);
+            transition: var(--transition); font-family: inherit;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(43,138,62,0.4); }
+
+        /* ========== GOOGLE MAP SECTION ========== */
+        .map-section { background: var(--light-bg); padding: 70px 0; }
+        .map-wrapper {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            background: #eef6fc;
+            border: 1px solid #eef2f7;
+        }
+        .map-wrapper iframe {
+            width: 100%; height: 440px; border: none; display: block;
+        }
+
+        /* ========== FAQ (FIXED) ========== */
+        .contact-faq { background: var(--white); }
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .faq-item {
+            background: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eef2f7;
+            transition: var(--transition);
+        }
+        .faq-item.open {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-color: rgba(27,90,158,0.2);
+        }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 18px 22px;
+            font-family: inherit;
+            font-size: 0.93rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--primary-green);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 22px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding-bottom: 20px;
+        }
+        .faq-answer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .faq-side-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            height: 100%;
+            min-height: 420px;
+        }
+        .faq-side-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            display: block;
+        }
+        .faq-side-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,46,89,0.78) 0%, transparent 60%);
+        }
+        .faq-side-content {
+            position: absolute;
+            bottom: 28px;
+            left: 28px;
+            right: 28px;
+            color: var(--white);
+            z-index: 2;
+        }
+        .faq-side-content small {
+            display: inline-block;
+            background: var(--primary-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .faq-side-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .faq-side-content p {
+            font-size: 0.85rem;
+            opacity: 0.92;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .faq-side-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .faq-side-btn:hover {
+            background: var(--white);
+            color: var(--primary-red);
+            transform: translateY(-2px);
+        }
+
+        /* ========== FOOTER BOTTOM ========== */
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 0; font-size: 0.8rem; opacity: 0.9;
+        }
+        .footer-bottom-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .footer-copy { margin: 0; opacity: 0.85; text-align: left; }
+        .footer-developed {
+            font-size: 0.8rem; opacity: 0.9;
+            display: inline-flex; align-items: center; gap: 6px;
+            text-align: right; margin-left: auto;
+        }
+        .footer-developed a {
+            color: #ffd166; font-weight: 600; transition: var(--transition);
+        }
+        .footer-developed a:hover { color: #fff; text-decoration: underline; }
+        .footer-developed i { color: var(--primary-green); }
+        @media (max-width: 600px) {
+            .footer-bottom-inner { flex-direction: column; text-align: center; gap: 6px; }
+            .footer-copy, .footer-developed { text-align: center; margin: 0 auto; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1080px) {
+            .contact-cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1024px) {
+            .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+            .faq-side-image { min-height: 340px; }
+        }
+        @media (max-width: 900px) {
+            .contact-hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+            .contact-hero p { margin-left: auto; margin-right: auto; }
+            .contact-hero-buttons, .contact-hero-trust { justify-content: center; }
+            .contact-hero-image { max-width: 480px; margin: 0 auto; width: 100%; }
+            .contact-hero { padding: 60px 0 90px; }
+        }
+        @media (max-width: 768px) {
+            .appointment-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .map-wrapper iframe { height: 340px; }
+            .contact-info-card, .appointment-form { padding: 28px 22px; }
+            .faq-side-image { min-height: 300px; }
+            .faq-side-content { bottom: 20px; left: 20px; right: 20px; }
+            .faq-side-content h3 { font-size: 1.15rem; }
+        }
+        @media (max-width: 480px) {
+            .contact-hero h1 { font-size: 1.9rem; }
+            .contact-overlay-card { padding: 12px; bottom: 12px; left: 12px; right: 12px; gap: 6px; }
+            .contact-overlay-card .stat strong { font-size: 1rem; }
+            .contact-overlay-card .stat span { font-size: 0.6rem; }
+            .contact-cards-grid { grid-template-columns: 1fr; }
+            .map-wrapper iframe { height: 280px; }
+            .faq-side-image { min-height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP BAR ================= -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fas fa-phone-alt"></i> +977-091-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@dhangadhisanjeevani.com.np</span>
+                <span class="emergency-badge">
+                    <span class="emergency-circle">24</span>
+                    Open 24/7 Emergency
+                </span>
+            </div>
+            <div class="top-bar-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                    <span><i class="fas fa-heartbeat"></i> Your Health, Our Priority <em class="sep"></em></span>
+                    <span><i class="fas fa-star"></i> Trusted Healthcare in Kailali <em class="sep"></em></span>
+                    <span><i class="fas fa-user-md"></i> 45+ Expert Doctors <em class="sep"></em></span>
+                    <span><i class="fas fa-ambulance"></i> 24/7 Emergency &amp; Ambulance <em class="sep"></em></span>
+                    <span><i class="fas fa-hospital"></i> Modern Facilities &amp; Affordable Care <em class="sep"></em></span>
+                </div>
+            </div>
+            <div class="top-bar-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Dhangadhi Sanjeevani Hospital Logo" class="logo-img">
+            </a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown" id="serviceDropdown">
+                    <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="service_details.html#emergency" class="dropdown-item"><div class="dd-icon"><i class="fas fa-heartbeat"></i></div><div><strong>Emergency Care</strong><span>24/7 critical support</span></div></a>
+                        <a href="service_details.html#maternity" class="dropdown-item"><div class="dd-icon"><i class="fas fa-baby"></i></div><div><strong>Maternity & Child</strong><span>Safe motherhood care</span></div></a>
+                        <a href="service_details.html#laboratory" class="dropdown-item"><div class="dd-icon"><i class="fas fa-microscope"></i></div><div><strong>Laboratory</strong><span>Fast & accurate tests</span></div></a>
+                        <a href="service_details.html#radiology" class="dropdown-item"><div class="dd-icon"><i class="fas fa-x-ray"></i></div><div><strong>Radiology & Imaging</strong><span>X-ray, ultrasound & more</span></div></a>
+                        <a href="service_details.html#dental" class="dropdown-item"><div class="dd-icon"><i class="fas fa-tooth"></i></div><div><strong>Dental Care</strong><span>Complete dental treatments</span></div></a>
+                        <a href="service_details.html#pharmacy" class="dropdown-item"><div class="dd-icon"><i class="fas fa-pills"></i></div><div><strong>Pharmacy</strong><span>Genuine medicines</span></div></a>
+                    </div>
+                </li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="appointment.html" class="btn-book"><span class="pulse-dot"></span> Book Appointment <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================= CONTACT HERO ================= -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-grid">
+                <div class="contact-hero-text">
+                    <div class="contact-hero-badge">
+                        <i class="fas fa-headset"></i> We're Here to Help
+                    </div>
+                    <h1>Get in <span>Touch</span> With Us</h1>
+                    <p>
+                        Have questions, need an appointment, or require emergency assistance?
+                        Reach out to Dhangadhi Sanjeevani Hospital Pvt. Ltd. through any of our
+                        contact channels — our friendly team is ready to assist you 24/7.
+                    </p>
+                    <div class="contact-hero-buttons">
+                        <a href="tel:+977091XXXXXX" class="btn btn-primary"><i class="fas fa-phone-alt"></i> Call Now</a>
+                        <a href="#contact-form" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Send Message</a>
+                    </div>
+                    <div class="contact-hero-trust">
+                        <div class="trust-item"><i class="fas fa-clock"></i><div><strong>24/7</strong><span>Emergency Support</span></div></div>
+                        <div class="trust-item"><i class="fas fa-ambulance"></i><div><strong>Fast</strong><span>Ambulance Response</span></div></div>
+                        <div class="trust-item"><i class="fas fa-user-md"></i><div><strong>45+</strong><span>Expert Doctors</span></div></div>
+                    </div>
+                </div>
+
+                <div class="contact-hero-visual">
+                    <div class="contact-hero-image">
+                        <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Dhangadhi Sanjeevani Hospital">
+                        <div class="contact-overlay-card">
+                            <div class="stat"><strong>24/7</strong><span>Open Emergency</span></div>
+                            <div class="stat"><strong>10+</strong><span>Years of Service</span></div>
+                            <div class="stat"><strong>50K+</strong><span>Happy Patients</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ATTRACTIVE CONTACT INFO CARDS ================= -->
+    <section class="contact-cards-section">
+        <div class="container">
+            <div class="contact-cards-grid">
+                <a href="https://maps.google.com/?q=Dhangadhi,Kailali,Nepal" target="_blank" rel="noopener" class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h4>Our Address</h4>
+                    <p>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</p>
+                    <span class="contact-card-note"><i class="fas fa-directions"></i> Get Directions</span>
+                </a>
+
+                <a href="tel:+977091XXXXXX" class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h4>Call Us</h4>
+                    <p>+977-091-XXXXXX<br>+977-98XXXXXXXX</p>
+                    <span class="contact-card-note"><i class="fas fa-phone"></i> Tap to Call</span>
+                </a>
+
+                <a href="mailto:info@dhangadhisanjeevani.com.np" class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+                    <h4>Email Us</h4>
+                    <p>info@dhangadhisanjeevani.com.np</p>
+                    <span class="contact-card-note"><i class="fas fa-paper-plane"></i> Send Email</span>
+                </a>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+                    <h4>Working Hours</h4>
+                    <p>Emergency: 24/7<br>OPD: Sun–Fri, 8 AM – 6 PM</p>
+                    <span class="contact-card-note"><i class="fas fa-check-circle"></i> Always Open</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT FORM + INFO ================= -->
+    <section class="contact-main section-padding" id="contact-form">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Get In Touch</span>
+                <h2>Send Us a <span>Message</span></h2>
+                <p>Fill out the form below and our team will get back to you as soon as possible.</p>
+            </div>
+
+            <div class="appointment-grid" id="contact">
+                <div class="contact-info-card">
+                    <h3>Contact Information</h3>
+                    <p>Reach out to us through any of these channels.</p>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><div><strong>Address</strong><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></div></li>
+                        <li><i class="fas fa-phone-alt"></i><div><strong>Phone</strong><span>+977-091-XXXXXX, +977-98XXXXXXXX</span></div></li>
+                        <li><i class="fas fa-envelope"></i><div><strong>Email</strong><span>info@dhangadhisanjeevani.com.np</span></div></li>
+                        <li><i class="fas fa-clock"></i><div><strong>Working Hours</strong><span>Emergency: 24/7 | OPD: 8:00 AM – 6:00 PM</span></div></li>
+                        <li><i class="fas fa-ambulance"></i><div><strong>Ambulance</strong><span>24/7 Emergency Ambulance Service Available</span></div></li>
+                    </ul>
+                </div>
+
+                <form class="appointment-form" id="appointmentForm">
+                    <h3><i class="fas fa-pen-nib"></i> Send a Message</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Enter your name" required></div>
+                        <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="98XXXXXXXX" required></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+                        <div class="form-group"><label>Subject *</label>
+                            <select required>
+                                <option value="">Select Subject</option>
+                                <option>General Inquiry</option>
+                                <option>Appointment</option>
+                                <option>Emergency</option>
+                                <option>Feedback</option>
+                            </select>
+                        </div>
+                        <div class="form-group full"><label>Message *</label><textarea rows="4" placeholder="Write your message..." required></textarea></div>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GOOGLE MAP SECTION ================= -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Find Us</span>
+                <h2>Our <span>Location</span></h2>
+                <p>Visit us at Dhangadhi Sub-Metropolitan City, Kailali, Nepal.</p>
+            </div>
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.666275493063!2d80.59227631508173!3d28.698290982407025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a1f5b3d2d6f1a3%3A0x123456789abcdef!2sDhangadhi%2C%20Kailali%2C%20Nepal!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Dhangadhi Sanjeevani Hospital Location">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ (FIXED) ================= -->
+    <section class="contact-faq section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">FAQ</span>
+                <h2>Frequently Asked <span>Questions</span></h2>
+                <p>Quick answers to common contact-related questions.</p>
+            </div>
+
+            <div class="faq-layout">
+                <!-- LEFT: FAQ Accordion -->
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item open">
+                        <button type="button" class="faq-question">How can I reach the hospital in an emergency? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Call our 24/7 emergency hotline at +977-091-XXXXXX or visit our emergency department directly. No prior appointment is needed for emergencies.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">Can I book an appointment through the contact form? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Yes — select "Appointment" as the subject in the contact form, or use our dedicated <a href="appointment.html" style="color: var(--primary-blue); font-weight: 600;">Book Appointment</a> page for faster scheduling.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">What are your OPD timings? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Our OPD operates Sunday to Friday, 8:00 AM to 6:00 PM. Emergency services are available 24/7, including Saturdays and holidays.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">Do you provide ambulance services? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><p>Yes, we provide 24/7 ambulance service with trained paramedics. Call our emergency number for immediate assistance.</p></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Image + Support Card -->
+                <div class="faq-side-image">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Hospital Support Team">
+                    <div class="faq-side-content">
+                        <small>NEED HELP?</small>
+                        <h3>Still have questions? We're here for you.</h3>
+                        <p>Our friendly support team is available 24/7 to assist you with any queries.</p>
+                        <a href="tel:+977091XXXXXX" class="faq-side-btn"><i class="fas fa-phone-alt"></i> Call Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Need Emergency Help?</h2>
+                    <p>Our team is available 24/7 to provide immediate medical assistance.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="tel:+977091XXXXXX" class="btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+                    <a href="appointment.html" class="btn btn-outline"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="./static/img/cropped-sanjeevani_logo-1-300x94.png" alt="Logo">
+                    </a>
+                    <p>Providing quality, compassionate, and affordable healthcare services to the people of Dhangadhi and Kailali district.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="news.html">News</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Departments</h4>
+                    <ul class="footer-links">
+                        <li><a href="service_details.html#emergency">Emergency Care</a></li>
+                        <li><a href="service_details.html#maternity">Maternity Care</a></li>
+                        <li><a href="service_details.html#laboratory">Laboratory</a></li>
+                        <li><a href="service_details.html#radiology">Radiology</a></li>
+                        <li><a href="service_details.html#dental">Dental Care</a></li>
+                        <li><a href="service_details.html#pharmacy">Pharmacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dhangadhi Sub-Metropolitan City, Kailali, Nepal</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+977-091-XXXXXX</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@dhangadhisanjeevani.com.np</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; <span id="year"></span> Dhangadhi Sanjeevani Hospital Pvt. Ltd. All Rights Reserved.</p>
+                    <span class="footer-developed">
+                        <i class="fas fa-code"></i> Developed by
+                        <a href="https://sathiinfotechs.com" target="_blank" rel="noopener noreferrer">Sathi Infotechs</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ================= CONTACT SCRIPT ================= -->
+    <script>
+        /* ============================================================
+           FAQ ACCORDION (FIXED WITH EVENT DELEGATION)
+           ============================================================ */
+        (function initFaqAccordion() {
+            const faqList = document.getElementById('faqList');
+            if (!faqList) return;
+
+            // Ensure at least first item is open by default
+            const items = faqList.querySelectorAll('.faq-item');
+            if (items.length > 0 && !faqList.querySelector('.faq-item.open')) {
+                items[0].classList.add('open');
+            }
+
+            // Event delegation on the list container
+            faqList.addEventListener('click', function (e) {
+                const questionBtn = e.target.closest('.faq-question');
+                if (!questionBtn) return;
+
+                const clickedItem = questionBtn.closest('.faq-item');
+                if (!clickedItem) return;
+
+                const isAlreadyOpen = clickedItem.classList.contains('open');
+
+                // Close all items
+                faqList.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('open');
+                });
+
+                // Open clicked item if it was closed
+                if (!isAlreadyOpen) {
+                    clickedItem.classList.add('open');
+                }
+            });
+        })();
+
+        /* ============================================================
+           CONTACT FORM SUBMIT
+           ============================================================ */
+        const form = document.getElementById('appointmentForm');
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const btn = this.querySelector('.btn-submit');
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                    setTimeout(() => {
+                        alert('Thank you! Your message has been sent. Our team will contact you shortly.');
+                        this.reset();
+                        btn.innerHTML = original;
+                        btn.disabled = false;
+                    }, 800);
+                }, 1400);
+            });
+        }
+
+        /* ============================================================
+           BACK TO TOP + YEAR
+           ============================================================ */
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>
